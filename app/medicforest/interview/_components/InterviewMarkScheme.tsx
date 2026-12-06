@@ -64,13 +64,13 @@ export function InterviewMarkScheme({ rubricGroups, checkedItems, openMarkScheme
           <h2 className="text-base font-black text-[#071923]">
             Mark Scheme
           </h2>
-          <span className="text-sm font-black text-[#08787b]">
+          <span className="text-sm font-black text-[#a64b3d]">
             {checklistPercent}%
           </span>
         </div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#dfe8ea]">
           <div
-            className="h-full rounded-full bg-[#159a9d]"
+            className="h-full rounded-full bg-[#b45142]"
             style={{ width: `${checklistPercent}%` }}
           />
         </div>
@@ -103,14 +103,14 @@ export function InterviewMarkScheme({ rubricGroups, checkedItems, openMarkScheme
               className="flex w-full items-center justify-between gap-3 text-left"
             >
               <span className="min-w-0">
-                <span className="block text-sm font-black text-[#08787b]">
+                <span className="block text-sm font-black text-[#a64b3d]">
                   {group.title === "Mistakes" ? "Mistakes to avoid" : group.title}
                 </span>
                 <span className="mt-1 block text-xs font-bold text-[#5d7280]">
                   {group.title === "Mistakes" ? "Review these separately from your coverage checklist" : `${checkedInGroup} / ${group.items.length}`}
                 </span>
               </span>
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d8e0e6] bg-[#f7fafb] text-[#4a6370] transition-colors hover:border-[#08787b] hover:text-[#08787b]">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d8e0e6] bg-[#f7fafb] text-[#4a6370] transition-colors hover:border-[#a64b3d] hover:text-[#a64b3d]">
                 <ChevronRight
                   className={`h-4 w-4 transition-transform ${
                     isOpen ? "rotate-90" : ""

@@ -57,7 +57,7 @@ export const INTERVIEW_PATHWAY = [
 
 export type PathwayStationId = (typeof INTERVIEW_PATHWAY)[number]["id"];
 export type PathwayTask = { id: string; title: string; href: string; kind: "guide" | "question" };
-export type PathwayStation = { id: PathwayStationId; title: string; description: string; readiness: string; tasks: PathwayTask[] };
+export type PathwayStation = { id: PathwayStationId; title: string; description: string; readiness: string; mockStation: string; tasks: PathwayTask[] };
 
 export function pathwayTaskId(station: string, kind: "guide" | "question" | "ready", resource = "") {
   return `pathway:v1:${station}:${kind}${resource ? `:${resource}` : ""}`;

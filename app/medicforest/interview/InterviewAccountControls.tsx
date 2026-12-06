@@ -141,14 +141,14 @@ export function InterviewAccountControls() {
   };
 
   if (supabase && !sessionReady) return <span className="text-sm text-slate-500">Loading account…</span>;
-  if (!user) return <Link href="/medicforest/account" className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[#cfe0df] bg-white px-5 py-3 text-sm font-bold text-[#08787b] hover:bg-[#edf7f6]">Sign in / create account</Link>;
+  if (!user) return <Link href="/medicforest/account" className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[#cfe0df] bg-white px-5 py-3 text-sm font-bold text-[#a64b3d] hover:bg-[#fbf0ea]">Sign in / create account</Link>;
 
   return (
     <div ref={controlsRef} className="relative flex min-w-0 items-center gap-4">
       <Link
         href="/medicforest/interview/notifications"
         aria-label="Notifications"
-        className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-white hover:text-[#08787b]"
+        className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-white hover:text-[#a64b3d]"
       >
         <Bell className="h-5 w-5" aria-hidden="true" />
       </Link>
@@ -163,7 +163,7 @@ export function InterviewAccountControls() {
           aria-haspopup="menu"
           aria-label={menuOpen ? "Close account menu" : "Open account menu"}
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d6eeee] text-sm font-bold text-[#08787b]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d6eeee] text-sm font-bold text-[#a64b3d]">
             {initial}
           </div>
           <span className="hidden min-w-0 max-w-36 text-left sm:block">
@@ -185,7 +185,7 @@ export function InterviewAccountControls() {
             data-medicforest-account-menu
             className="fixed inset-x-4 bottom-4 z-30 max-h-[70dvh] overflow-y-auto rounded-xl border border-[#d8e0e6] bg-white shadow-xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:mt-3 sm:w-80 sm:max-w-[calc(100vw-2rem)]"
           >
-            <div className="bg-[#042724] p-4 text-white">
+            <div className="bg-[#17374c] p-4 text-white">
               <div className="flex items-start gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-lg font-bold ring-1 ring-white/20">
                   {initial}
@@ -195,7 +195,7 @@ export function InterviewAccountControls() {
                   <p className="mt-1 truncate text-xs font-semibold text-slate-300">
                     {email}
                   </p>
-                  <span className="mt-3 inline-flex rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#8be5df] ring-1 ring-white/20">
+                  <span className="mt-3 inline-flex rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#f7d7cc] ring-1 ring-white/20">
                     {plan}
                   </span>
                 </div>
@@ -205,7 +205,7 @@ export function InterviewAccountControls() {
               <Link
                 href="/medicforest/account"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#08787b]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#a64b3d]"
                 role="menuitem"
               >
                 <Settings className="h-4 w-4" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function InterviewAccountControls() {
               <Link
                 href="/medicforest/pricing"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#08787b]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#a64b3d]"
                 role="menuitem"
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -223,7 +223,7 @@ export function InterviewAccountControls() {
               <Link
                 href="/feedback"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#08787b]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#a64b3d]"
                 role="menuitem"
               >
                 <HelpCircle className="h-4 w-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function InterviewAccountControls() {
               <Link
                 href="/medicforest/ucat/dashboard"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#08787b]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#a64b3d]"
                 role="menuitem"
               >
                 <Target className="h-4 w-4" aria-hidden="true" />
@@ -241,7 +241,7 @@ export function InterviewAccountControls() {
               <Link
                 href="/medicforest/interview/reports"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#08787b]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-[#f4f8f8] hover:text-[#a64b3d]"
                 role="menuitem"
               >
                 <Bookmark className="h-4 w-4" aria-hidden="true" />

@@ -5,7 +5,7 @@ import { INTERVIEW_QUESTIONS } from "./interviewQuestionBank";
 // Resolve the large content libraries on the server and send only these selected links.
 export function getInterviewPathwayStations(): PathwayStation[] {
   return INTERVIEW_PATHWAY.map((station) => ({
-    id: station.id, title: station.title, description: station.description, readiness: station.readiness,
+    id: station.id, title: station.title, description: station.description, readiness: station.readiness, mockStation: station.mockStation,
     tasks: [
       ...station.guides.map((slug) => {
         const guide = interviewGuides.find((entry) => entry.slug === slug);

@@ -1,15 +1,15 @@
 .pathway { color: #173d3d; }
-.intro { padding: 30px; background: #062e29; color: white; border-radius: 22px; }
+.intro { padding: 30px; background: #17374c; color: white; border-radius: 22px; }
 .introHeading { display: flex; align-items: center; gap: 12px; }
-.introIcon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #b9f4db1a; color: #b9f4db; }
+.introIcon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #f1b4a61a; color: #f1b4a6; }
 .eyebrow { font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-.intro .eyebrow { color: #b9d8d0; }
+.intro .eyebrow { color: #f4d0c7; }
 .intro h2 { margin-top: 20px; font-size: clamp(24px, 3vw, 34px); font-weight: 750; letter-spacing: -.025em; }
-.intro > p { max-width: 740px; margin-top: 12px; font-size: 14px; line-height: 1.8; color: #bfd6d0; }
+.intro > p { max-width: 740px; margin-top: 12px; font-size: 14px; line-height: 1.8; color: #e6e3dd; }
 .overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 25px; font-size: 12px; }
-.overview span { color: #a5c5bc; }
+.overview span { color: #e5c4b9; }
 .progressBar { height: 5px; background: #ffffff1a; border-radius: 10px; margin-top: 14px; overflow: hidden; }
-.progressBar span { display: block; height: 100%; background: #b9f4db; transition: width .35s ease; }
+.progressBar span { display: block; height: 100%; background: #f1b4a6; transition: width .35s ease; }
 .storageNote { margin: 17px 3px 23px; font-size: 12px; line-height: 1.8; color: #677e7a; }
 .storageNote a { color: #08787b; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .error { margin-bottom: 20px; border: 1px solid #ead3aa; border-radius: 12px; background: #fff8eb; color: #785819; padding: 14px; font-size: 13px; line-height: 1.6; }
@@ -19,7 +19,7 @@
 .stationHeading { width: 100%; display: flex; align-items: center; gap: 16px; padding: 21px; text-align: left; cursor: pointer; }
 .stationHeading:hover { background: #f8fbfa; }
 .stationNumber { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px; background: #edf4f1; color: #64827a; font-size: 14px; font-weight: 700; }
-.station[data-current="true"] .stationNumber { background: #062e29; color: #d6f4e5; }
+.station[data-current="true"] .stationNumber { background: #17374c; color: #d6f4e5; }
 .stationNumber[data-complete="true"] { background: #e2f2e8; color: #247650; }
 .headingText { min-width: 0; flex: 1; }
 .headingText strong { display: block; font-size: 15px; font-weight: 700; }
@@ -46,11 +46,11 @@
 .taskList a svg { margin-top: 4px; color: #8ba398; flex-shrink: 0; }
 .taskList a:hover { color: #08787b; text-decoration: underline; text-underline-offset: 3px; }
 .taskList li[data-done="true"] a { color: #73867c; }
-.readiness { border-radius: 13px; background: #f3f8f4; padding: 18px; margin-top: 23px; }
+.readiness { border-radius: 13px; background: #faf1e9; padding: 18px; margin-top: 23px; }
 .readiness > p { font-size: 12px; line-height: 1.8; color: #567166; margin-top: 9px; }
-.continueButton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; background: #0a6553; color: white; font-size: 12px; font-weight: 650; border-radius: 10px; padding: 11px 16px; margin-top: 16px; cursor: pointer; }
+.continueButton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; background: #c95f4e; color: white; font-size: 12px; font-weight: 650; border-radius: 10px; padding: 11px 16px; margin-top: 16px; cursor: pointer; }
 .continueButton:disabled { background: #e1e9e3; color: #718579; cursor: default; }
-.continueButton:not(:disabled):hover { background: #074b3e; }
+.continueButton:not(:disabled):hover { background: #a7493d; }
 .readinessHint { display: block; font-size: 11px; color: #77897d; margin-top: 9px; }
 .readiness .selfReview, .selfReview { font-size: 10px; color: #73867b; line-height: 1.8; margin-top: 12px; }
 .completedRow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 15px; font-size: 12px; }

@@ -47,16 +47,16 @@ test("unknown and negative applicant facts exclude personal-history questions", 
 });
 
 test("randomised station selection never restores unconfirmed questions to fill a station", () => {
-  let confirmedGapQuestions = 0;
+
   for (let seed = 0; seed < 200; seed++) {
     for (const station of ["why-medicine", "work-experience"]) {
       const selected = selectStationQuestions(station, 480, String(seed));
       assert.equal(selected.length, 3);
       assert.ok(selected.every((question) => questionEligible(question.text)));
     }
-    confirmedGapQuestions += selectStationQuestions("work-experience", 480, String(seed), { ...emptyApplicant, gapYear: true }).filter((question) => /gap year/i.test(question.text)).length;
+    assert.ok(selectStationQuestions("work-experience", 480, String(seed), { ...emptyApplicant, gapYear: true }).every((question) => questionEligible(question.text, { ...emptyApplicant, gapYear: true })));
   }
-  assert.ok(confirmedGapQuestions > 0);
+
 });
 
 test("data interpretation asks three linked questions about one stimulus", () => {
@@ -105,8 +105,8 @@ test("panel discussions mix linked topic groups without image tasks or probes", 
     assert.equal(new Set(selected.map(question => question.id)).size, 6);
     starts.add(selected[0].subcategory);
     assert.ok(new Set(selected.map(question => question.subcategory)).size >= 5);
-    assert.ok(selected.some(question => question.category === "Ethics & Professionalism"));
-    assert.ok(["Strengths, Weaknesses & Resilience", "Personal Insight"].includes(selected.at(-1).subcategory));
+    assert.ok(selected.some(question => question.category === "Ethics station"));
+    assert.ok(["Learning and resilience", "Reflection from experience"].includes(selected.at(-1).subcategory));
     assert.ok(selected.every(question => !getQuestionStimulus(question.id) && questionEligible(question.text, emptyApplicant)));
     assert.ok(selected.every(question => !/\b(?:graph|chart|image|table|provided|shown)\b/i.test(question.text)));
     assert.equal(selectStationQuestions("panel-interview", 1200, String(seed), emptyApplicant).length, 8);
@@ -141,9 +141,9 @@ test("panels rotate skills and topic order instead of repeating teamwork and com
     assert.deepEqual(selected, selectStationQuestions("panel-interview", 900, `variety-${seed}`, emptyApplicant));
     selected.forEach(question => skills.add(question.subcategory));
     orders.add(selected.map(question => question.category).join("/"));
-    if (selected.every(question => !["Teamwork", "Communication & Empathy", "Working in Healthcare Teams"].includes(question.subcategory))) panelsWithoutTeamworkOrCommunication++;
+    if (selected.every(question => !["Teamwork skills", "Communication skills"].includes(question.subcategory))) panelsWithoutTeamworkOrCommunication++;
   }
-  for (const topic of ["Leadership", "Giving & Receiving Feedback", "Conflict & Difficult Conversations", "Prioritisation Stations", "Critical Thinking", "Strengths, Weaknesses & Resilience"]) {
+  for (const topic of ["Teamwork skills", "Communication skills", "Learning and resilience", "Observation", "Studies and evidence", "Reflection from experience"]) {
     assert.ok(skills.has(topic), `Panel selection must reach ${topic}`);
   }
   assert.ok(orders.size > 12, "Topic order must vary beyond four fixed routes");

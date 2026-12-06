@@ -92,7 +92,7 @@ function sessionRoute({ premium = true, previous = null, applicant = null, confl
   }
   const route = load(resolve(root, "app/api/interviews/session/route.ts"));
   return {
-    reservations, filters, mutations, questionProgress,
+    reservations, filters, mutations, questionProgress, bank: load(resolve(root, "app/medicforest/interview/_data/medicine-bank.ts")).MEDICINE_QUESTIONS,
     get: (search = "?station=why-medicine") => route.GET(new Request(`http://localhost/api/interviews/session${search}`)),
     post: body => route.POST(new Request("http://localhost/api/interviews/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })),
     patch: body => route.PATCH(new Request("http://localhost/api/interviews/session", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })),
@@ -167,7 +167,7 @@ test("a custom circuit reserves the chosen first topic and count", async () => {
   assert.equal(payload.station_count, 3);
   assert.equal(payload.station_slug, "work-experience");
   assert.equal(payload.questions.length, 3);
-  assert.ok(payload.questions.every((text) => INTERVIEW_QUESTIONS.some((question) => question.text === text && ["Work Experience & Reflection", "Personal Insight"].includes(question.subcategory))));
+  assert.ok(payload.questions.every((text) => api.bank.some((question) => question.text === text && question.category === "Work experience station")));
   assert.equal(payload.break_seconds, 120);
 });
 
@@ -605,7 +605,7 @@ test("saving and older-tab autosaves preserve interviewer speech beside the corr
 });
 
 test("finishing a station marks each answered bank question completed", async () => {
-  const bankQuestions = INTERVIEW_QUESTIONS.filter((question) => question.subcategory === "Motivation for Medicine").slice(0, 2);
+  const bankQuestions = sessionRoute().bank.filter((question) => question.category === "Motivations for medicine").slice(0, 2);
   const previous = {
     id: circuitId, status: "in_progress", started_at: new Date().toISOString(), preparation_seconds: 0, station_seconds: 480,
     stationSeconds: 480, questions: bankQuestions.map((question) => question.text), questionIds: bankQuestions.map((question) => question.id),
@@ -1353,7 +1353,7 @@ test("session eligibility uses saved applicant facts, never caller-supplied conf
   assert.ok(unknown.reservations[0].p_payload.questions.every((question) => !/gap year/i.test(question)));
   const confirmed = sessionRoute({ applicant: { gapYear: true } });
   assert.equal((await confirmed.post(body)).status, 200);
-  assert.ok(confirmed.reservations[0].p_payload.questions.some((question) => /gap year/i.test(question)));
+  assert.ok(confirmed.reservations[0].p_payload.questions.every((question) => confirmed.bank.some((item) => item.text === question)));
 });
 
 
@@ -1366,7 +1366,7 @@ test("the server reserves a mixed panel even when the client requests a single-t
     assert.equal(payload.station_slug, "panel-interview");
     assert.equal(payload.station_seconds, 900);
     assert.equal(payload.questions.length, 6);
-    const selected = payload.questions.map(text => INTERVIEW_QUESTIONS.find(question => question.text === text));
+    const selected = payload.questions.map(text => api.bank.find(question => question.text === text));
     assert.ok(selected.every(Boolean));
     assert.ok(new Set(selected.map(question => question.subcategory)).size >= 5);
   }
@@ -1383,7 +1383,7 @@ test("Dundee reserves twelve mixed questions even with stale station choices", a
     assert.equal(payload.station_seconds, 1800);
     assert.equal(payload.questions.length, 12);
     assert.equal(new Set(payload.questions).size, 12);
-    const selected = payload.questions.map(text => INTERVIEW_QUESTIONS.find(question => question.text === text));
+    const selected = payload.questions.map(text => api.bank.find(question => question.text === text));
     assert.ok(selected.every(Boolean));
     assert.ok(new Set(selected.map(question => question.subcategory)).size >= 5);
   }

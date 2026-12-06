@@ -868,3 +868,63 @@
     flex-wrap: wrap;
   }
 }
+
+/* Warm interview palette */
+.page { --mint: #c95f4e; --navy: #17374c; background: linear-gradient(145deg, #fbf6ef, #e7eee7); }
+.hero { background: radial-gradient(ellipse at 78% 15%, #f1d7cc, transparent 52%), linear-gradient(135deg, #fbf6f0, #e9eee7); color: #17374c; }
+.waves { color: #c96a59; opacity: .13; }
+.eyebrowPill { background: #fff9; border-color: #e8cfc4; color: #994c3e; }
+.heroDescription, .freePromise p > span, .heroChecks li { color: #526879; }
+.freePromise strong { color: #a94e3e; }
+.primary { color: white; box-shadow: none; }
+.primary:hover { background: #ad4d3f; }
+.secondary { background: #fff8; border-color: #b9c6c6; color: #17374c; }
+.secondary:hover { background: white; }
+.preview { background: #fffaf6; border-color: #e6cfc5; box-shadow: 0 16px 45px #17374c18; color: #17374c; }
+.previewLabel, .timer { background: #fff; color: #526879; border-color: #e5d9d1; }
+.room { background: #f8f3ed; border-color: #e8ded5; }
+.roomHeading p, .callCaption, .transcriptNote, .previewFooter { color: #617482; }
+.call { background: #fff; border-color: #e8ded5; }
+.candidateTile { background: #e7efee; border-color: #cfdfdb; }
+.aiTile { background: #f4dfd7; border-color: #eacbc0; }
+.audioCircle { background: #d2e0dc; border-color: #c1d4ce; color: #335a64; }
+.aiCircle { background: #e8b5a7; border-color: #dfa294; color: #773d34; box-shadow: none; }
+.callTiles span { color: #617482; }
+.listening span { background: #c95f4e; }
+.callControls span, .callControls span:first-child { background: #e1ece8; border-color: #cbdbd6; color: #315b61; box-shadow: none; }
+.transcript { background: #fff; border-color: #e8ded5; }
+.tabs { color: #617482; border-color: #eadfd8; }
+.tabs span:first-child { color: #17374c; border-color: #c95f4e; }
+.message { background: #f7f2ed; border-color: #eee4dd; }
+.speaker, .message p { color: #314e5f; }
+.speaker svg, .previewFooter svg { color: #c95f4e; }
+.features { background: #edf1e9; }
+
+/* Continue the warm palette through the final call to action and footer. */
+.freeBank { background: #f8f2eb; border-color: #e9ded4; }
+.eyebrow { color: #a75142; }
+.stats > div { border-color: #e4d5cb; }
+.stats strong { color: #b65445; }
+.stats span, .bankDescription { color: #586e79; }
+.questionCard { border-color: #eadbd2; box-shadow: 0 8px 24px #17374c0a; }
+.questionHeader { color: #786e69; }
+.questionHeader > span:last-child { background: #fae8e1; color: #a64b3d; }
+.markingPreview { background: #f9f0e9; }
+.markingPreview > span, .questionCard > a { color: #a64b3d; }
+.markingPreview li { color: #526879; }
+.markingPreview li svg { color: #c95f4e; }
+.questionCard > a:hover { color: #77392f; }
+.closing { background: radial-gradient(ellipse at top right, #f2dbd1, transparent 55%), #f8f3ec; border-color: #eadbd2; color: #17374c; }
+.closing .eyebrow { color: #a75142; }
+.closing h2 + p, .closingChecks li { color: #526879; }
+.closing .secondary { background: #fff; border-color: #cbd3d1; color: #17374c; }
+.closing .secondary:hover { background: #f8f0eb; }
+.footer { background: #faf6f1; border-color: #eadfd8; color: #526879; }
+.footer a { color: #365265; }
+.footer a:hover { color: #a75142; }
+/* Carry the coral, navy and sage palette through the feature and step icons. */
+.feature, .feature[data-tone="green"], .feature[data-tone="purple"], .feature[data-tone="gold"] { background: #fffaf6; border-color: #eadfd8; }
+.featureIcon, .feature[data-tone="green"] .featureIcon, .feature[data-tone="purple"] .featureIcon, .feature[data-tone="gold"] .featureIcon { background: #f7e5dd; border-color: #efd6cb; color: #b65445; }
+.stepIcon { background: #eaf1ed; border-color: #d7e4dd; color: #365d61; }
+.stepIcon > span { background: #c95f4e; color: #fff; border-color: #fff; }
+.steps h3:after { border-color: #d8c9bf; }

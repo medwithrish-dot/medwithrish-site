@@ -1,8 +1,8 @@
+import { MEDICINE_BANK_CATEGORIES } from "@/app/medicforest/interview/_data/medicine-bank";
 import { questionsForPlatform } from "./catalogue";
 import type { InterviewPlatform } from "./platform";
 import {
   INTERVIEW_QUESTION_CATEGORIES,
-  INTERVIEW_QUESTIONS,
   type InterviewQuestionCategoryTitle,
 } from "@/app/medicforest/interview/_data/interviewQuestionBank";
 
@@ -20,7 +20,7 @@ export type InterviewQuestionCategoryProgress = {
   percent: number;
 };
 
-const SHORT_LABELS: Record<InterviewQuestionCategoryTitle, string> = {
+const SHORT_LABELS: Partial<Record<InterviewQuestionCategoryTitle, string>> = {
   "Personal & Motivation": "Personal",
   "Communication & Teamwork": "Communication",
   "Ethics & Professionalism": "Ethics",
@@ -47,13 +47,13 @@ export function deriveInterviewQuestionProgress(rows: readonly InterviewQuestion
     if (row.status === "review") reviewIds.add(row.question_id);
   }
 
-  const categories: InterviewQuestionCategoryProgress[] = INTERVIEW_QUESTION_CATEGORIES.map((category) => {
+  const categories: InterviewQuestionCategoryProgress[] = (platform === "medicine" ? MEDICINE_BANK_CATEGORIES.map(item => item.title) : INTERVIEW_QUESTION_CATEGORIES).map((category) => {
     const questions = INTERVIEW_QUESTIONS.filter((question) => question.category === category);
     const completed = questions.filter((question) => completedIds.has(question.id)).length;
     const review = questions.filter((question) => reviewIds.has(question.id)).length;
     return {
       category,
-      label: SHORT_LABELS[category],
+      label: SHORT_LABELS[category] ?? category,
       completed,
       review,
       total: questions.length,

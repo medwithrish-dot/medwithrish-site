@@ -16,7 +16,7 @@ const pages: Record<string, { title: string; subtitle: string; activeLabel: stri
   leaderboard: { title: "The free AI Med interview challenge", subtitle: "Try the Why Medicine? station and beat Medwithrish’s score of 96%.", activeLabel: "Leaderboard" },
   guides: { title: "Medicine interview guides: MMI, ethics & NHS hot topics", subtitle: "Search explanations, station techniques and hot topics. Start with a featured guide or explore a subject.", activeLabel: "Guides" },
   progress: { title: "See how far you have come.", subtitle: "Your saved Med interview feedback, brought together. Practice scores are capped at 99%.", activeLabel: "Progress" },
-  plan: { title: "One station at a time.", subtitle: "Master seven core stations with guides and practice questions, then move on to mock interviews.", activeLabel: "Plan" },
+  plan: { title: "One station at a time.", subtitle: "Master seven core stations with guides and practice questions, then move on to mock interviews.", activeLabel: "Course" },
   notifications: { title: "Your Med interview updates.", subtitle: "Pick up a station or explore your latest feedback.", activeLabel: "Dashboard" },
 };
 type Search = Record<string, string | string[] | undefined>;

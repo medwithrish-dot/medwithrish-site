@@ -83,18 +83,18 @@ export function QuestionFeedbackPanel({ questionId, answer, ref, onCoverage, onB
 
   useImperativeHandle(ref, () => ({ generate: () => { void generate(); } }));
 
-  return <section ref={feedbackSection} className="scroll-mt-6 rounded-xl border-[3px] border-[#15803d] bg-white p-5 shadow-sm" aria-label="AI feedback">
+  return <section ref={feedbackSection} className="scroll-mt-6 rounded-xl border-[3px] border-[#c95f4e] bg-white p-5 shadow-sm" aria-label="AI feedback">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-base font-black text-[#071923]">AI feedback</h2>
       <button type="button" onClick={() => void generate()} disabled={busy || (!exhausted && !feedback && getWordCount(cleanAnswer) < 20)}
-        className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#08787b] px-4 text-sm font-black text-white hover:bg-[#06696b] disabled:cursor-not-allowed disabled:opacity-50">
+        className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#b45142] px-4 text-sm font-black text-white hover:bg-[#a7493d] disabled:cursor-not-allowed disabled:opacity-50">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
         {busy ? "Generating feedback..." : feedback ? "View AI feedback" : "Generate AI feedback"}
       </button>
     </div>
     {!access || access.isPremium ? <p className="mt-3 text-sm text-[#4a6370]">Generate personalised feedback on your saved interview answers.</p>
       : <p className="mt-3 text-sm font-medium text-[#4a6370]">{exhausted ? FREE_QUESTION_FEEDBACK_USED : "Your free account includes one AI feedback report, once per account."}
-        {exhausted && <button type="button" onClick={() => requestFeatureAccess("premium", "More personalised AI feedback", true)} className="ml-2 font-bold text-[#08787b] underline">Upgrade to Premium</button>}
+        {exhausted && <button type="button" onClick={() => requestFeatureAccess("premium", "More personalised AI feedback", true)} className="ml-2 font-bold text-[#a64b3d] underline">Upgrade to Premium</button>}
       </p>}
     {!feedback && getWordCount(cleanAnswer) < 20 && <p className="mt-2 text-xs text-[#5d707a]">Write at least 20 words to receive useful feedback.</p>}
     {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}

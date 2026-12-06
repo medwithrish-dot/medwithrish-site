@@ -99,3 +99,14 @@
   :global([data-interview-shell-grid]):has(.review) { grid-template-columns: 200px minmax(0,1fr); }
   :global(#interview-content):has(.review) { padding-top: 16px; padding-bottom: 20px; }
 }
+
+/* Keep review navigation and actions aligned with the interview palette. */
+.review { color: #17374c; --muted: #617482; --line: #eadfd8; }
+.review :is(button,a,summary):focus-visible { outline-color: #b45142; }
+.primary, .nextPrimary { background: #b45142; border-color: #b45142; color: white; }
+.primary:hover, .nextPrimary:hover { background: #a7493d; }
+.eyebrow, .sectionLinks a, .panelHeading > svg, .feedbackLink { color: #a64b3d; }
+.context { background: #17374c; color: #f4e8e1; }
+.feedback, .circuitCallout { background: #fbf1e9; border-color: #ead5c9; }
+.circuitCallout h2 { color: #17374c; }
+.score { background: #fae9df; }

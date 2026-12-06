@@ -1102,7 +1102,7 @@ export function QuestionPracticeView({
             );
           })}
           {hasInterim && (
-            <span className="rounded bg-[#e2f5ef] px-1 font-semibold text-[#0f9b7d]">
+            <span className="rounded bg-[#fae8e1] px-1 font-semibold text-[#0f9b7d]">
               {interimTranscript}
             </span>
           )}
@@ -1114,7 +1114,7 @@ export function QuestionPracticeView({
       <>
         {hasAnswer && <span className="text-[#071923]">{answer} </span>}
         {hasInterim && (
-          <span className="rounded bg-[#e2f5ef] px-1 font-semibold text-[#0f9b7d]">
+          <span className="rounded bg-[#fae8e1] px-1 font-semibold text-[#0f9b7d]">
             {interimTranscript}
           </span>
         )}
@@ -1129,7 +1129,7 @@ export function QuestionPracticeView({
           <span
             className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-black ${
               isListening || isRecordingAudio
-                ? "bg-[#e2f5ef] text-[#08787b]"
+                ? "bg-[#fae8e1] text-[#a64b3d]"
                 : "bg-[#eef3f4] text-[#4a6370]"
             }`}
           >
@@ -1184,7 +1184,7 @@ export function QuestionPracticeView({
   );
 
   return (
-    <main className="medicforest-dashboard-compact min-h-screen bg-[#eef1f3] text-[#071923] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
+    <main className="medicforest-dashboard-compact min-h-screen text-[#071923] [background:radial-gradient(ellipse_at_top_right,#f4dfd6_0%,transparent_48%),linear-gradient(145deg,#fbf6ef_5%,#f7f3ec_52%,#e7eee7_100%)] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
       <InterviewMobileNav activeLabel="Question Bank" />
       <div className="grid min-h-screen lg:h-full lg:min-h-0 lg:grid-cols-[200px_1fr]">
         <InterviewSidebar
@@ -1198,7 +1198,7 @@ export function QuestionPracticeView({
               <button
                 type="button"
                 onClick={handleBackToQuestions}
-                className="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#08787b] transition-colors hover:text-[#042724]"
+                className="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#a64b3d] transition-colors hover:text-[#17374c]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Back to questions
@@ -1220,7 +1220,7 @@ export function QuestionPracticeView({
                   <Icon className="relative h-10 w-10" strokeWidth={2.3} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-black uppercase tracking-[0.08em] text-[#08787b]">
+                  <p className="text-xs font-black uppercase tracking-[0.08em] text-[#a64b3d]">
                     {category.title} / {selectedSubcategory}
                   </p>
                   <h1 className="mt-3 text-2xl font-black leading-tight text-[#071923]">
@@ -1243,7 +1243,7 @@ export function QuestionPracticeView({
                   </div>
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#dfe8ea]">
                     <div
-                      className="h-full rounded-full bg-[#159a9d]"
+                      className="h-full rounded-full bg-[#b45142]"
                       style={{ width: `${timerPercent}%` }}
                     />
                   </div>
@@ -1276,7 +1276,7 @@ export function QuestionPracticeView({
                         <button
                           type="button"
                           onClick={resetAttempt}
-                          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#159a9d] px-4 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#08787b]"
+                          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#b45142] px-4 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#a7493d]"
                         >
                           <RotateCcw className="h-4 w-4" aria-hidden="true" />
                           Retry This Question
@@ -1289,7 +1289,7 @@ export function QuestionPracticeView({
                         <button
                           type="button"
                           onClick={handleBackToQuestions}
-                          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#b8c8cf] bg-white px-4 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#08787b] hover:text-[#08787b]"
+                          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#b8c8cf] bg-white px-4 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#a64b3d] hover:text-[#a64b3d]"
                         >
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           Done
@@ -1320,8 +1320,8 @@ export function QuestionPracticeView({
                             aria-pressed={isActive}
                             className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-black shadow-sm transition-colors ${
                               isActive
-                                ? "border-[#159a9d] bg-[#159a9d] text-white"
-                                : "border-[#d8e0e6] bg-white text-[#071923] hover:border-[#08787b] hover:text-[#08787b]"
+                                ? "border-[#b45142] bg-[#b45142] text-white"
+                                : "border-[#d8e0e6] bg-white text-[#071923] hover:border-[#a64b3d] hover:text-[#a64b3d]"
                             }`}
                           >
                             <OptionIcon
@@ -1372,7 +1372,7 @@ export function QuestionPracticeView({
                       <button
                         type="button"
                         onClick={resetAttempt}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#b8c8cf] bg-white px-4 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#08787b] hover:text-[#08787b]"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#b8c8cf] bg-white px-4 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#a64b3d] hover:text-[#a64b3d]"
                       >
                         <RotateCcw className="h-4 w-4" aria-hidden="true" />
                         Reset
@@ -1423,7 +1423,7 @@ export function QuestionPracticeView({
                       onChange={(event) =>
                         handleAnswerChange(event.target.value)
                       }
-                      className="mt-4 min-h-[330px] w-full resize-y rounded-xl border border-[#d8e0e6] bg-[#fbfdfd] p-4 text-base font-medium leading-7 text-[#071923] outline-none transition-colors placeholder:text-[#8091a0] focus:border-[#159a9d] focus:bg-white focus:ring-2 focus:ring-[#159a9d]/15"
+                      className="mt-4 min-h-[330px] w-full resize-y rounded-xl border border-[#d8e0e6] bg-[#fbfdfd] p-4 text-base font-medium leading-7 text-[#071923] outline-none transition-colors placeholder:text-[#8091a0] focus:border-[#b45142] focus:bg-white focus:ring-2 focus:ring-[#b45142]/15"
                       placeholder="Start typing your answer..."
                     />
                   )}
@@ -1442,7 +1442,7 @@ export function QuestionPracticeView({
                       type="button"
                       disabled={!canFinish}
                       onClick={() => completeAttempt("manual")}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#159a9d] px-5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#08787b] disabled:cursor-not-allowed disabled:bg-[#b8c8cf]"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#b45142] px-5 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#a7493d] disabled:cursor-not-allowed disabled:bg-[#b8c8cf]"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       Finish & Review

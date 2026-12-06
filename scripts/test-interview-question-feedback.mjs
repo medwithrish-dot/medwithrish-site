@@ -24,8 +24,8 @@ function load(file, mocks, cache = new Map()) {
   cache.set(filename, compiled.exports); return compiled.exports;
 }
 const answer = "I would listen carefully to understand the person's priorities, clarify what happened, and consider a fair practical next step while reflecting on my own responsibilities.";
-const question = "iq-01-001-motivation-for-medicine";
-const anotherQuestion = "iq-01-002-motivation-for-medicine";
+const question = "mf-med-b06-001";
+const anotherQuestion = "mf-med-b06-002";
 
 function harness({ premium = false, configured = true, fail = false } = {}) {
   const state = { userId: randomUUID(), premium, configured, fail, rows: [], providerCalls: 0, assessed: [] };

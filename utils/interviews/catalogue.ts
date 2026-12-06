@@ -1,6 +1,6 @@
 import type { InterviewQuestion } from "@/app/medicforest/interview/_data/interviewQuestionBank";
 import type { InterviewUniversity } from "@/app/medicforest/interview/_data/universities";
-import { INTERVIEW_QUESTIONS } from "@/app/medicforest/interview/_data/interviewQuestionBank";
+import { MEDICINE_QUESTIONS } from "@/app/medicforest/interview/_data/medicine-bank";
 import { interviewStations, interviewSetupStations } from "@/app/medicforest/interview/_data/interview-stations";
 import { interviewUniversities } from "@/app/medicforest/interview/_data/universities";
 import { DENTISTRY_QUESTIONS, DENTISTRY_STATIONS } from "@/app/medicforest/interview/_data/dentistry-question-bank";
@@ -8,7 +8,7 @@ import { dentistryUniversities } from "@/app/medicforest/interview/_data/dentist
 import { universityStationSlugs } from "@/app/medicforest/interview/_data/university-stations";
 import type { InterviewPlatform } from "./platform";
 
-export const questionsForPlatform = (platform: InterviewPlatform): readonly InterviewQuestion[] => platform === "dentistry" ? DENTISTRY_QUESTIONS : INTERVIEW_QUESTIONS;
+export const questionsForPlatform = (platform: InterviewPlatform): readonly InterviewQuestion[] => platform === "dentistry" ? DENTISTRY_QUESTIONS : MEDICINE_QUESTIONS;
 export type InterviewStation = { slug: string; title: string; lobbyTitle: string; theme: string; questions: readonly string[] };
 export const stationsForPlatform = (platform: InterviewPlatform): readonly InterviewStation[] => platform === "dentistry" ? DENTISTRY_STATIONS : interviewStations;
 export const setupStationsForPlatform = (platform: InterviewPlatform): readonly InterviewStation[] => platform === "dentistry" ? DENTISTRY_STATIONS : interviewSetupStations;

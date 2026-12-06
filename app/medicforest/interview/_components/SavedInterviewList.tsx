@@ -9,7 +9,7 @@ import { filterSavedInterviews, filterSavedInterviewSource, groupSavedInterviews
 import type { InterviewHistoryCursor } from "@/utils/interviews/history";
 
 const PAGE_SIZE = 20;
-const baseFieldClass = "w-full rounded-xl border border-[#ccdcda] bg-white py-3 text-sm outline-none focus:border-[#08787b] focus:ring-2 focus:ring-[#08787b]/15";
+const baseFieldClass = "w-full rounded-xl border border-[#ccdcda] bg-white py-3 text-sm outline-none focus:border-[#a64b3d] focus:ring-2 focus:ring-[#a64b3d]/15";
 const fieldClass = `${baseFieldClass} px-3`;
 
 export function SavedInterviewList({ attempts: initialAttempts, nextCursor = null }: { attempts: SavedInterviewSummary[]; nextCursor?: InterviewHistoryCursor | null }) {
@@ -66,7 +66,7 @@ export function SavedInterviewList({ attempts: initialAttempts, nextCursor = nul
     <>
       <div className="border-b border-[#e6edec] px-5 py-4 sm:px-6">
         <div role="group" aria-label="Saved practice type" className="inline-flex gap-1 rounded-xl bg-[#edf3f1] p-1">
-          {([['ai', 'AI interviews'], ['question-bank', 'Question bank']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={source === value} onClick={() => { setSource(value); clearFilters(); }} className={`rounded-lg px-4 py-2 text-sm font-bold transition-colors ${source === value ? 'bg-white text-[#08787b] shadow-sm' : 'text-[#58716f] hover:text-[#08787b]'}`}>{label}</button>)}
+          {([['ai', 'AI interviews'], ['question-bank', 'Question bank']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={source === value} onClick={() => { setSource(value); clearFilters(); }} className={`rounded-lg px-4 py-2 text-sm font-bold transition-colors ${source === value ? 'bg-white text-[#a64b3d] shadow-sm' : 'text-[#58716f] hover:text-[#a64b3d]'}`}>{label}</button>)}
         </div>
       </div>
       <div className="border-b border-[#e6edec] bg-[#f7faf9] p-5 sm:p-6">
@@ -98,22 +98,22 @@ export function SavedInterviewList({ attempts: initialAttempts, nextCursor = nul
         </div>
         <div className="mt-4 flex min-h-6 flex-wrap items-center justify-between gap-2 text-xs text-[#58716f]">
           <p role="status" aria-live="polite">{filtered.length} {source === "ai" ? filtered.length === 1 ? "interview" : "interviews" : filtered.length === 1 ? "answer" : "answers"}{filtering ? " found" : " saved"} · {source === "ai" ? "In progress first, then most recent" : "Most recent first"}</p>
-          {filtering && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 rounded px-2 py-1 font-semibold text-[#08787b] hover:bg-[#e6f1ee]"><X size={13} aria-hidden="true" /> Clear filters</button>}
+          {filtering && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 rounded px-2 py-1 font-semibold text-[#a64b3d] hover:bg-[#e6f1ee]"><X size={13} aria-hidden="true" /> Clear filters</button>}
         </div>
       </div>
 
       {filtered.length ? <div className="divide-y divide-[#edf1f1]">
-        {filtered.slice(0, visibleCount).map((attempt) => <Link key={attempt.id} href={savedInterviewHref(attempt)} className="group flex items-center gap-3 px-5 py-5 transition-colors hover:bg-[#f7faf9] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#08787b] sm:gap-4 sm:px-6">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#edf7f6] text-[#08787b]" aria-hidden="true">
+        {filtered.slice(0, visibleCount).map((attempt) => <Link key={attempt.id} href={savedInterviewHref(attempt)} className="group flex items-center gap-3 px-5 py-5 transition-colors hover:bg-[#f7faf9] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#a64b3d] sm:gap-4 sm:px-6">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fbf0ea] text-[#a64b3d]" aria-hidden="true">
             {attempt.feedbackScore !== null ? <CheckCircle2 size={20} /> : attempt.canResume ? <Clock3 size={20} /> : <BookOpen size={20} />}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[11px] font-semibold text-[#58716f]">{attempt.universityName}</span>
-            <span className="mt-1 block font-semibold text-[#183d39] group-hover:text-[#08787b]">{attempt.title}</span>
+            <span className="mt-1 block font-semibold text-[#183d39] group-hover:text-[#a64b3d]">{attempt.title}</span>
             {attempt.stationTitles && <span className="mt-1 block text-xs leading-5 text-[#526b72]">{attempt.stationTitles.join(" / ")}</span>}
             <span className="mt-1.5 block text-xs leading-5 text-[#62777e]">{savedInterviewStatus(attempt)}<span className="mx-1.5" aria-hidden="true">·</span>{attempt.startedAtLabel}</span>
           </span>
-          <span className="flex shrink-0 flex-col items-end gap-1.5 text-[#08787b]">
+          <span className="flex shrink-0 flex-col items-end gap-1.5 text-[#a64b3d]">
             {attempt.feedbackScore !== null && <><span className="font-bold">{attempt.feedbackScore}%</span>{attempt.savedStationCount && <span className="text-[11px] text-[#62777e]">{attempt.feedbackCount} of {attempt.savedStationCount} marked</span>}</>}
             <span className="flex items-center gap-1.5 text-xs font-bold"><span>{attempt.canResume ? "Resume interview" : "Review"}</span><ArrowRight size={16} aria-hidden="true" /></span>
           </span>
@@ -122,14 +122,14 @@ export function SavedInterviewList({ attempts: initialAttempts, nextCursor = nul
         <Search className="mx-auto text-[#9bb4b1]" size={28} aria-hidden="true" />
         <h3 className="mt-4 font-bold text-[#183d39]">{sourceAttempts.length ? "No saved answers match these filters" : source === "ai" ? "No AI interviews saved yet" : "No question bank feedback saved yet"}</h3>
         <p className="mt-2 text-sm text-[#62777e]">Try another search, or clear the filters to see your saved attempts.</p>
-        <button type="button" onClick={clearFilters} className="mt-5 rounded-lg border border-[#ccdcda] px-4 py-2 text-sm font-bold text-[#08787b] hover:bg-[#f7faf9]">Clear filters</button>
+        <button type="button" onClick={clearFilters} className="mt-5 rounded-lg border border-[#ccdcda] px-4 py-2 text-sm font-bold text-[#a64b3d] hover:bg-[#f7faf9]">Clear filters</button>
       </div>}
 
-      {filtered.length > visibleCount && <div className="border-t border-[#e6edec] px-6 py-5 text-center"><button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)} className="rounded-xl border border-[#ccdcda] px-5 py-3 text-sm font-bold text-[#08787b] hover:bg-[#f7faf9]">Show more interviews ({filtered.length - visibleCount} remaining)</button></div>}
+      {filtered.length > visibleCount && <div className="border-t border-[#e6edec] px-6 py-5 text-center"><button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)} className="rounded-xl border border-[#ccdcda] px-5 py-3 text-sm font-bold text-[#a64b3d] hover:bg-[#f7faf9]">Show more interviews ({filtered.length - visibleCount} remaining)</button></div>}
       {(cursor || olderError) && <div className="border-t border-[#e6edec] px-6 py-5 text-center">
         <p className="text-xs leading-5 text-[#62777e]">Filters search the interviews loaded so far. Load older interviews to search further back.</p>
         {olderError && <p role="alert" className="mt-3 text-sm text-amber-900">{olderError}</p>}
-        {cursor && <button type="button" disabled={loadingOlder} onClick={() => void loadOlder()} className="mt-3 rounded-xl border border-[#ccdcda] px-5 py-3 text-sm font-bold text-[#08787b] hover:bg-[#f7faf9] disabled:opacity-50">{loadingOlder ? "Loading older interviews…" : "Load older interviews"}</button>}
+        {cursor && <button type="button" disabled={loadingOlder} onClick={() => void loadOlder()} className="mt-3 rounded-xl border border-[#ccdcda] px-5 py-3 text-sm font-bold text-[#a64b3d] hover:bg-[#f7faf9] disabled:opacity-50">{loadingOlder ? "Loading older interviews…" : "Load older interviews"}</button>}
       </div>}
     </>
   );

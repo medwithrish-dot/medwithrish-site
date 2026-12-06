@@ -84,7 +84,7 @@ export function UniversityCatalogue({ mode = "reference", recentAttempts = {} }:
         <label className="relative flex-1">
           <span className="sr-only">Search universities</span>
           <Search className="absolute left-4 top-3.5 h-5 w-5 text-[#4a6370]" aria-hidden="true" />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={dental ? "Search university or dental school" : "Search university or medical school"} className="w-full rounded-xl border border-[#cbd7dc] bg-white py-3 pl-12 pr-4 text-sm outline-none focus:border-[#08787b] focus:ring-2 focus:ring-[#08787b]/20" />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={dental ? "Search university or dental school" : "Search university or medical school"} className="w-full rounded-xl border border-[#cbd7dc] bg-white py-3 pl-12 pr-4 text-sm outline-none focus:border-[#a64b3d] focus:ring-2 focus:ring-[#a64b3d]/20" />
         </label>
         <label>
           <span className="sr-only">Med Interview format</span>
@@ -102,17 +102,17 @@ export function UniversityCatalogue({ mode = "reference", recentAttempts = {} }:
       {visible.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-[#d8e0e6] bg-white p-6">
           <p>No universities match these filters.</p>
-          <button type="button" onClick={() => { setQuery(""); setFormat("All"); }} className="mt-3 font-bold text-[#08787b]">Clear filters</button>
+          <button type="button" onClick={() => { setQuery(""); setFormat("All"); }} className="mt-3 font-bold text-[#a64b3d]">Clear filters</button>
         </div>
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((entry) => (
             <article key={entry.slug} className="flex flex-col rounded-2xl border border-[#d8e0e6] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
               <div className="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-wide">
-                <span className="rounded-full bg-[#edf7f6] px-2.5 py-1 text-[#08787b]">{entry.format === "Unconfirmed" ? dental ? "Check invitation" : "Awarding body" : entry.format}</span>
+                <span className="rounded-full bg-[#fbf0ea] px-2.5 py-1 text-[#a64b3d]">{entry.format === "Unconfirmed" ? dental ? "Check invitation" : "Awarding body" : entry.format}</span>
                 <span className="rounded-full bg-[#f0f3f5] px-2.5 py-1 text-[#4a6370]">{entry.timingStatus === "published" ? "Reported timing" : "Practice preset"}</span>
               </div>
-              <h2 className="mt-4 text-lg font-bold leading-6 text-[#042724]"><Link href={`/medicforest/interview/universities/${entry.slug}`} className="hover:text-[#08787b]">{entry.name}</Link></h2>
+              <h2 className="mt-4 text-lg font-bold leading-6 text-[#17374c]"><Link href={`/medicforest/interview/universities/${entry.slug}`} className="hover:text-[#a64b3d]">{entry.name}</Link></h2>
               <p className="mt-4 text-sm font-semibold text-[#314956]">{universityTimingSummary(entry)}</p>
               <p className="mt-1 text-xs leading-5 text-[#4a6370]">
                 {entry.preparationSeconds > 0 ? `${entry.preparationSeconds}s preparation per block` : "No separate preparation timer"}
@@ -122,13 +122,13 @@ export function UniversityCatalogue({ mode = "reference", recentAttempts = {} }:
               <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[#edf1f2] pt-4">
                 {practiceMode ? (
                   <>
-                    <Link href={`/medicforest/interview/ai-interviews?university=${entry.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-[#08787b] px-3 py-2 text-sm font-bold text-white hover:bg-[#065f61]">Start AI Med interview <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                    <Link href={`/medicforest/interview/universities/${entry.slug}`} className="text-xs font-bold text-[#08787b]">Format &amp; sources</Link>
+                    <Link href={`/medicforest/interview/ai-interviews?university=${entry.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-[#b45142] px-3 py-2 text-sm font-bold text-white hover:bg-[#a7493d]">Start AI Med interview <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                    <Link href={`/medicforest/interview/universities/${entry.slug}`} className="text-xs font-bold text-[#a64b3d]">Format &amp; sources</Link>
                   </>
                 ) : (
                   <>
-                    <Link href={`/medicforest/interview/universities/${entry.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-[#08787b] px-3 py-2 text-sm font-bold text-white hover:bg-[#065f61]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                    <Link href={`/medicforest/interview/ai-interviews?university=${entry.slug}`} className="text-xs font-bold text-[#08787b]">Practise</Link>
+                    <Link href={`/medicforest/interview/universities/${entry.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-[#b45142] px-3 py-2 text-sm font-bold text-white hover:bg-[#a7493d]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                    <Link href={`/medicforest/interview/ai-interviews?university=${entry.slug}`} className="text-xs font-bold text-[#a64b3d]">Practise</Link>
                   </>
                 )}
               </div>

@@ -1,6 +1,7 @@
 import { INTERVIEW_QUESTIONS } from "../_data/interviewQuestionBank";
 import { DATA_INTERPRETATION_STATION_QUESTIONS } from "../_data/data-interpretation-station";
 import { DENTISTRY_QUESTIONS } from "../_data/dentistry-question-bank";
+import { MEDICINE_QUESTIONS, RETIRED_MEDICINE_QUESTIONS } from "../_data/medicine-bank";
 import { WHY_MEDICINE_PROMPT } from "./why-medicine-challenge";
 
 export type InterviewerVoice = "female" | "male";
@@ -133,12 +134,18 @@ const questionNumberByText = new Map<string, number>([
 // Dentistry uses its own stable IDs so adding questions cannot renumber recordings.
 const dentistryById = new Map(DENTISTRY_QUESTIONS.map(question => [question.id, question]));
 const dentistryByText = new Map(DENTISTRY_QUESTIONS.map(question => [question.text, question]));
+const medicineRecordings = [...RETIRED_MEDICINE_QUESTIONS, ...MEDICINE_QUESTIONS].filter(question => question.id.startsWith("mf-med-") || question.id.startsWith("course-medicine-v1-"));
+const medicineById = new Map(medicineRecordings.map(question => [question.id, question]));
+const medicineByText = new Map(medicineRecordings.map(question => [question.text, question]));
 
 export function getInterviewQuestionAudioSrc(
   questionId: string | null | undefined,
   questionText: string,
   voice: InterviewerVoice,
 ) {
+  const medicineQuestion = questionId ? medicineById.get(questionId) : medicineByText.get(questionText);
+  if (medicineQuestion?.text === questionText) return `/audio/${voice}/${medicineQuestion.id}.mp3`;
+  if (questionId?.startsWith("course-medicine-v1-") || questionId?.startsWith("mf-med-")) return undefined;
   if (questionText === WHY_MEDICINE_PROMPT) return `/audio/${voice}/why-medicine.mp3`;
   const dentalQuestion = questionId ? dentistryById.get(questionId) : undefined;
   if (dentalQuestion?.text === questionText) return `/audio/${voice}/${dentalQuestion.id}.mp3`;

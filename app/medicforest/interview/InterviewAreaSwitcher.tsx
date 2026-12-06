@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 const interviewSwitchItems = [
-  { area: "dentistry", label: "Dentistry Interviews", eyebrow: "Dental school preparation", href: "/medicforest/dentistry/interviews/dashboard", icon: Stethoscope },
+  { area: "dentistry", label: "Dent Interviews", eyebrow: "Dental school preparation", href: "/medicforest/dentistry/interviews/dashboard", icon: Stethoscope },
   {
     area: "ucat",
     label: "UCAT",
@@ -32,8 +32,10 @@ const interviewSwitchItems = [
 
 export function InterviewAreaSwitcher({
   area = "interviews",
+  light = false,
 }: {
   area?: "admissions" | "interviews";
+  light?: boolean;
 }) {
   const platform = useInterviewPlatform();
   const pathname = useVisiblePathname();
@@ -66,9 +68,9 @@ export function InterviewAreaSwitcher({
     return (
       <div
         data-medicforest-static-brand
-        className="flex w-full items-center rounded-xl border border-white/10 bg-[#0b3431] px-2.5 py-2 shadow-sm"
+        className={`flex w-full items-center rounded-xl px-2.5 py-2 ${light ? "border border-[#eadfd8] bg-white" : "border border-white/10 bg-[#0b3431] shadow-sm"}`}
       >
-        <MedicForestLogo className="h-9 w-[136px]" onDark />
+        <MedicForestLogo className="w-[136px]" onDark={!light} warm={light} />
       </div>
     );
   }
@@ -100,12 +102,12 @@ export function InterviewAreaSwitcher({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls="interview-area-switcher"
-        className="group flex w-full cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-[#0b3431] px-2 py-2 text-left shadow-sm transition-colors hover:border-teal-300/40 hover:bg-[#123f3b] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+        className={`group flex w-full cursor-pointer items-center gap-2 rounded-xl px-2 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c95f4e] ${light ? "border border-[#e8ddd5] bg-white/60 hover:bg-white" : "border border-white/10 bg-[#0b3431] shadow-sm hover:border-teal-300/40 hover:bg-[#123f3b]"}`}
       >
         <span className="min-w-0 flex-1">
-          <MedicForestLogo className="h-8.5 w-[122px]" onDark />
+          <MedicForestLogo className="h-auto w-[122px]" onDark={!light} warm={light} />
         </span>
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0f4a45] text-[#86e6e1] ring-1 ring-white/10 transition-colors group-hover:bg-[#1aa0a5] group-hover:text-white">
+        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${light ? "bg-[#f5e9e3] text-[#b85849] group-hover:bg-[#efdad1]" : "bg-[#0f4a45] text-[#86e6e1] ring-1 ring-white/10 group-hover:bg-[#1aa0a5] group-hover:text-white"}`}>
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
             aria-hidden="true"

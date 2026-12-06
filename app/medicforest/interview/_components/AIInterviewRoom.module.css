@@ -540,3 +540,27 @@
   .presentationStage { display: none; }
   .transcriptStimulus { display: block; }
 }
+
+/* Warm interview setup palette; status and recording indicators retain their meaning. */
+.experience { --ink: #17374c; --muted: #617482; --line: #eadfd8; }
+.experience :is(button, a, input, select, textarea, summary):focus-visible { outline-color: #b45142; }
+.steps > span[data-active=true] { color: #a64b3d; }
+.steps > span[data-active=true] > span { background: #b45142; border-color: #b45142; }
+.setupHeading h1 { color: #17374c; }
+.eyebrow, .freeChallenge, .stationListHeading button, .universityChoice summary, .textButton { color: #a64b3d; }
+.sectionIcon { border-color: #efd6cb; background: #f9e8df; color: #a64b3d; }
+.presetPicker, .voiceChoice > div { background: #f6f0ea; }
+.presetPicker button[aria-pressed=true], .voiceChoice button[aria-pressed=true] { color: #a64b3d; border-color: #eadbd2; }
+.stationOption:hover { border-color: #dfbdb1; background: #fff9f5; }
+.stationOption:focus-within { border-color: #c77a69; box-shadow: 0 0 0 3px #c95f4e26; }
+.stationOption input, .consent input { accent-color: #b45142; }
+.stationSelected, .stationSelected:hover { background: #fbede6; border-color: #dba99a; }
+.primaryButton { border-color: #b45142; background: #b45142; }
+.primaryButton:hover { background: #a7493d; }
+.secondaryButton { border-color: #dfd5ce; color: #365265; }
+.secondaryButton:hover { background: #fbf0ea; }
+.toggle[aria-checked=true] { background: #b45142; }
+.joinBar { border-color: #eadbd2; background: #fcf6f0; }
+.selfPreview { background: radial-gradient(ellipse at 60% 40%, #36576b, #17374c); color: #e7edf0; }
+.selfAvatar { background: #456579; border-color: #ffffff33; color: #f5e0d6; }
+.cameraPlaceholder p, .previewLabel > span, .previewIcon { color: #d3e0e7; }

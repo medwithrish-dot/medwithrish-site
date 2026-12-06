@@ -7,8 +7,8 @@ import { Check, Clock3, Copy, Plus, RefreshCw, Users } from "lucide-react";
 import type { GroupDetail, GroupList } from "@/utils/interviews/groups";
 
 const panel = "rounded-2xl border border-[#d5e2e3] bg-white p-5 shadow-sm";
-const input = "w-full rounded-lg border border-[#c6d6da] bg-white px-3 py-2.5 text-sm text-[#071923] outline-none focus:border-[#08787b] focus:ring-2 focus:ring-[#08787b]/15 disabled:opacity-60";
-const button = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#08787b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#065e61] disabled:cursor-not-allowed disabled:opacity-50";
+const input = "w-full rounded-lg border border-[#c6d6da] bg-white px-3 py-2.5 text-sm text-[#071923] outline-none focus:border-[#a64b3d] focus:ring-2 focus:ring-[#a64b3d]/15 disabled:opacity-60";
+const button = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#b45142] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#a7493d] disabled:cursor-not-allowed disabled:opacity-50";
 const secondary = "inline-flex items-center justify-center gap-2 rounded-lg border border-[#c6d6da] bg-white px-3 py-2 text-sm font-semibold text-[#314956] hover:bg-[#f1f8f8] disabled:cursor-not-allowed disabled:opacity-50";
 
 class GroupRequestError extends Error {
@@ -186,10 +186,10 @@ export function InterviewGroups() {
     <div className="space-y-5 text-[#071923]">
       <div className="relative overflow-hidden rounded-2xl bg-[#072f32] p-6 text-white sm:p-7">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border-[30px] border-white/[0.035]" />
-        <p className="relative text-[10px] font-bold uppercase tracking-[0.2em] text-[#8be5df]">Your Med interview study circle</p>
+        <p className="relative text-[10px] font-bold uppercase tracking-[0.2em] text-[#f7d7cc]">Your Med interview study circle</p>
         <h2 className="relative mt-3 text-2xl font-bold tracking-tight">Practise with your people.</h2>
         <p className="relative mt-3 max-w-2xl text-sm leading-6 text-[#c8dddf]">Bring your friends into a private study group. Track question progress together, compare performance and help each other build confidence.</p>
-        <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-4 text-xs font-semibold text-[#d2edeb]"><span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-[#8be5df]" aria-hidden="true" />Up to 12 members</span><span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#8be5df]" aria-hidden="true" />Track question practice</span></div>
+        <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-4 text-xs font-semibold text-[#d2edeb]"><span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-[#f7d7cc]" aria-hidden="true" />Up to 12 members</span><span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#f7d7cc]" aria-hidden="true" />Track question practice</span></div>
       </div>
 
       <p className="px-1 text-xs leading-5 text-[#46646b]">When you create or join a group, members can see your account display name and best free Why medicine? score. Your individual Med interview transcripts stay private.</p>
@@ -218,8 +218,8 @@ export function InterviewGroups() {
         <aside className={`${panel} self-start`}>
           <h2 className="text-base font-bold">Your groups <span className="font-normal text-slate-500">({list.groups.length})</span></h2>
           {list.groups.length === 0 && <p className="mt-3 text-sm leading-6 text-slate-600">Create your first group or paste an invite to get started.</p>}
-          <div className="mt-3 space-y-2">{list.groups.map((group) => <button key={group.id} disabled={!!busy} onClick={() => { setSelectedId(group.id); setConfirm(null); setNotice(""); setError(""); }} aria-pressed={group.id === selectedId} className={`w-full rounded-xl border p-3 text-left ${group.id === selectedId ? "border-[#08787b] bg-[#edf8f5]" : "border-slate-200 hover:bg-slate-50"}`}>
-            <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#d8eeea] text-sm font-bold text-[#08787b]" aria-hidden="true">{group.name.slice(0, 1).toUpperCase()}</span><span className="block break-words text-sm font-bold">{group.name}</span></span>
+          <div className="mt-3 space-y-2">{list.groups.map((group) => <button key={group.id} disabled={!!busy} onClick={() => { setSelectedId(group.id); setConfirm(null); setNotice(""); setError(""); }} aria-pressed={group.id === selectedId} className={`w-full rounded-xl border p-3 text-left ${group.id === selectedId ? "border-[#a64b3d] bg-[#edf8f5]" : "border-slate-200 hover:bg-slate-50"}`}>
+            <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#d8eeea] text-sm font-bold text-[#a64b3d]" aria-hidden="true">{group.name.slice(0, 1).toUpperCase()}</span><span className="block break-words text-sm font-bold">{group.name}</span></span>
             <span className="mt-2 block text-xs text-slate-600">{group.id === current?.group.id ? current.members.length : group.memberCount} members{group.ownerId === list.userId ? " · You host" : ""}</span>
           </button>)}</div>
         </aside>
@@ -252,8 +252,8 @@ export function InterviewGroups() {
             <div className="mt-5 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-slate-200 text-xs text-slate-500"><th className="pb-3 pr-3 font-semibold">Rank</th><th className="pb-3 pr-3 font-semibold">Study partner</th><th className="pb-3 pr-3 font-semibold">Questions completed</th><th className="pb-3 pr-3 font-semibold">Why medicine? best</th>{isOwner && <th className="pb-3 text-right font-semibold">Membership</th>}</tr></thead><tbody>
               {current.members.map((member) => <tr key={member.userId} className="border-b border-slate-100 last:border-0">
                 <td className="py-4 pr-3"><span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 font-bold tabular-nums ${member.rank === 1 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600"}`}>#{member.rank}</span></td>
-                <td className="py-4 pr-3"><div className="flex items-center gap-2.5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e5f3f0] text-xs font-bold text-[#08787b]" aria-hidden="true">{member.name.split(/\s+/).slice(0, 2).map((part) => part.slice(0, 1)).join("").toUpperCase()}</span><span className="min-w-0"><span className="block font-semibold">{member.name}{member.userId === current.userId && <span className="ml-1 font-normal text-slate-500">(you)</span>}</span>{member.userId === current.group.ownerId && <span className="mt-1 inline-block text-[10px] font-bold uppercase tracking-wide text-[#08787b]">Group host</span>}</span></div></td>
-                <td className="py-4 pr-3"><span className="font-bold tabular-nums text-[#08787b]">{member.questionsCompleted}</span></td>
+                <td className="py-4 pr-3"><div className="flex items-center gap-2.5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e5f3f0] text-xs font-bold text-[#a64b3d]" aria-hidden="true">{member.name.split(/\s+/).slice(0, 2).map((part) => part.slice(0, 1)).join("").toUpperCase()}</span><span className="min-w-0"><span className="block font-semibold">{member.name}{member.userId === current.userId && <span className="ml-1 font-normal text-slate-500">(you)</span>}</span>{member.userId === current.group.ownerId && <span className="mt-1 inline-block text-[10px] font-bold uppercase tracking-wide text-[#a64b3d]">Group host</span>}</span></div></td>
+                <td className="py-4 pr-3"><span className="font-bold tabular-nums text-[#a64b3d]">{member.questionsCompleted}</span></td>
                 <td className="py-4 pr-3">{member.whyMedicineScore === null ? <span className="text-xs text-slate-500">No scored attempt yet</span> : <span className="rounded-lg bg-[#e8f6f0] px-2.5 py-1.5 text-sm font-bold tabular-nums text-[#08735b]">{Number(member.whyMedicineScore).toFixed(1)}%</span>}</td>
                 {isOwner && <td className="py-4 text-right">{member.userId !== current.userId && <button disabled={!!busy} className="text-xs font-semibold text-red-700 underline" onClick={() => setConfirm({ action: "remove", userId: member.userId, name: member.name })}>Remove</button>}</td>}
               </tr>)}

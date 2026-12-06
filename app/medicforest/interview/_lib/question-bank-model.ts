@@ -1,3 +1,4 @@
+import { MEDICINE_BANK_CATEGORIES } from "../_data/medicine-bank";
 import { type QuestionStatus } from "../_lib/question-bank-storage";
 
 import type { LucideIcon } from "lucide-react";
@@ -187,6 +188,12 @@ export const categories = [
   },
 ] as const satisfies readonly InterviewQuestionCategory[];
 
+export const medicineCategories: readonly InterviewQuestionCategory[] = MEDICINE_BANK_CATEGORIES.map((category, index) => ({
+  ...category,
+  icon: [HeartHandshake, MessagesSquare, BriefcaseBusiness, Scale, Flame, ChartNoAxesColumnIncreasing, Drama][index],
+  colour: "#c95f4e", tint: "#fff9f5", iconTint: "#fae8e1",
+}));
+
 export const categoryTitleLines = {
   "Personal & Motivation": ["Personal &", "Motivation"],
   "Communication & Teamwork": ["Communication", "& Teamwork"],
@@ -196,7 +203,7 @@ export const categoryTitleLines = {
   "Data, Research & Critical Thinking": ["Data, Research &", "Critical Thinking"],
   "Practical MMI & Role Play": ["Practical MMI", "& Role Play"],
   "Curveballs & Quick-Fire": ["Curveballs &", "Quick-Fire"],
-} as const satisfies Record<InterviewQuestionCategoryTitle, readonly [string, string]>;
+} as const satisfies Partial<Record<InterviewQuestionCategoryTitle, readonly [string, string]>>;
 
 export const subcategoryIcons = [
   Lightbulb,
@@ -312,7 +319,10 @@ export function getSuggestedAnswerSeconds(question: InterviewQuestion) {
   if (
     question.category === "Ethics & Professionalism" ||
     question.category === "Practical MMI & Role Play" ||
+    question.category === "Ethics station" ||
+    question.category === "Roleplay station" ||
     question.subcategory === "Data Stations" ||
+    question.subcategory === "Visual data exercises" ||
     question.subcategory === "Group Tasks"
   ) {
     seconds += 60;

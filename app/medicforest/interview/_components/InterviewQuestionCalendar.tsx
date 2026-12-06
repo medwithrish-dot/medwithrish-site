@@ -55,7 +55,7 @@ export function InterviewQuestionCalendar({
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 text-[#08787b]" aria-hidden="true" />
+            <CalendarDays className="h-4 w-4 text-[#a64b3d]" aria-hidden="true" />
             <h2 id="interview-question-calendar-title" className="text-sm font-bold uppercase tracking-wide text-[#173d3d]">Questions done</h2>
             <Info className="h-3.5 w-3.5 text-[#8aa09e]" aria-hidden="true" />
           </div>
@@ -83,7 +83,7 @@ export function InterviewQuestionCalendar({
                   >
                     {day.day}
                   </div>
-                  {!day.future && <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-[#042724] px-2 py-1 text-[10px] font-bold text-white shadow-lg group-hover:block">{day.questions}/{DAILY_TARGET} questions</div>}
+                  {!day.future && <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-[#17374c] px-2 py-1 text-[10px] font-bold text-white shadow-lg group-hover:block">{day.questions}/{DAILY_TARGET} questions</div>}
                 </div>
               ))}
             </div>

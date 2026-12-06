@@ -52,7 +52,7 @@ import {
   ProgressStorage,
   defaultStatusFilter,
   categories,
-  categoryTitleLines,
+  medicineCategories,
   subcategoryIcons,
   statusMeta,
   getPercent,
@@ -71,7 +71,7 @@ const QuestionPracticeView = dynamic(() => import("./QuestionPracticeView").then
 function SummaryStat({ label, value, icon: Icon }: SummaryStatItem) {
   return (
     <div className="grid min-w-0 grid-cols-[40px_minmax(0,1fr)] items-center gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#08787b] shadow-sm ring-1 ring-[#d8e7e7]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#a64b3d] shadow-sm ring-1 ring-[#d8e7e7]">
         <Icon className="h-5 w-5" strokeWidth={2.35} aria-hidden="true" />
       </span>
       <span className="min-w-0">
@@ -86,127 +86,14 @@ function SummaryStat({ label, value, icon: Icon }: SummaryStatItem) {
   );
 }
 
-function CategoryCard({
-  category,
-  onOpen,
-}: {
-  category: InterviewQuestionCategorySummary;
-  onOpen: () => void;
-}) {
-  const platform = useInterviewPlatform();
-  const Icon = category.icon;
+function CategoryCard({ category, onOpen }: { category: InterviewQuestionCategorySummary; onOpen: () => void }) {
   const percent = getPercent(category.completed, category.total);
-  const remaining = category.total - category.completed;
-  const visibleSubcategories = category.subcategories.slice(0, 3);
-  const hiddenSubcategoryCount =
-    category.subcategories.length - visibleSubcategories.length;
-  const titleLines = categoryTitleLines[category.title];
-
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`Open ${category.title} ${platform === "dentistry" ? "dentistry" : "Med"} interview questions`}
-      className="group relative flex h-[276px] w-full flex-col overflow-hidden rounded-xl border border-white/80 bg-white p-5 pt-[22px] text-left shadow-[0_1px_3px_rgba(7,25,35,0.08)] transition-all hover:-translate-y-0.5 hover:border-white hover:shadow-[0_10px_24px_rgba(7,25,35,0.1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159a9d]/40"
-      style={{
-        background: `linear-gradient(135deg, ${category.tint} 0%, rgba(255,255,255,0.92) 54%, #ffffff 100%)`,
-      }}
-    >
-      <span
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ backgroundColor: category.colour }}
-        aria-hidden="true"
-      />
-
-      <div className="grid grid-cols-[52px_minmax(0,1fr)_32px] items-start gap-4">
-        <div
-          className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl text-white ring-1 ring-white/70 transition-transform duration-200 group-hover:scale-[1.04]"
-          style={{
-            background: `linear-gradient(135deg, ${category.colour} 0%, ${category.colour} 72%, #071923 150%)`,
-            boxShadow: `0 14px 24px ${category.colour}26`,
-          }}
-        >
-          <span
-            className="absolute -right-3 -top-3 h-9 w-9 rounded-full bg-white/25"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute -bottom-4 -left-4 h-11 w-11 rounded-full bg-white/10"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/25"
-            aria-hidden="true"
-          />
-          <Icon
-            className="relative h-7 w-7 drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
-            strokeWidth={2.35}
-            aria-hidden="true"
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="min-h-12 text-base font-black leading-6 text-[#071923]">
-            {titleLines.map((line) => (
-              <span key={line} className="block whitespace-nowrap">
-                {line}
-              </span>
-            ))}
-          </h2>
-          <p
-            className="mt-1 text-[11px] font-black uppercase leading-4 tracking-[0.08em]"
-            style={{ color: category.colour }}
-          >
-            {category.subcategories.length} subcategories
-          </p>
-        </div>
-        <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-sm ring-1 ring-white/65 transition-transform group-hover:translate-x-0.5"
-          style={{
-            backgroundColor: category.iconTint,
-            color: category.colour,
-          }}
-          aria-hidden="true"
-        >
-          <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.45} />
-        </span>
-      </div>
-
-      <ul className="mt-[14px] grid gap-1 text-[11px] font-medium leading-[0.95rem] text-[#405562]">
-        {visibleSubcategories.map((subcategory) => (
-          <li key={subcategory} className="grid grid-cols-[7px_minmax(0,1fr)] gap-2">
-            <span
-              className="mt-[0.42rem] h-1 w-1 rounded-full"
-              style={{ backgroundColor: category.colour }}
-              aria-hidden="true"
-            />
-            <span>{subcategory}</span>
-          </li>
-        ))}
-        {hiddenSubcategoryCount > 0 && (
-          <li className="pl-[15px] pt-0.5 text-[10px] font-semibold leading-4 text-[#748791]">
-            +{hiddenSubcategoryCount} more
-          </li>
-        )}
-      </ul>
-
-      <div className="mt-auto pt-4">
-        <p className="text-sm font-semibold text-[#526976]">
-          {category.total} questions
-        </p>
-        <div className="mt-[12px] h-1.5 overflow-hidden rounded-full bg-[#dfe8ea]">
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: `${percent}%`,
-              backgroundColor: category.colour,
-            }}
-          />
-        </div>
-        <div className="mt-[10px] flex items-center justify-between gap-3 text-xs font-medium text-[#5d707a]">
-          <p>{category.completed} done / {remaining} left</p>
-          <p>{percent}% complete</p>
-        </div>
-      </div>
+    <button type="button" onClick={onOpen} className="group flex w-full items-center gap-5 border-b border-[#e5dcd5] px-2 py-6 text-left transition-colors hover:bg-[#f9eee8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95f4e]">
+      <span className="hidden w-12 shrink-0 font-serif text-2xl text-[#c95f4e] sm:block" aria-hidden="true"><category.icon size={25} strokeWidth={1.5} /></span>
+      <span className="min-w-0 flex-1"><span className="block font-serif text-xl font-semibold text-[#17374c]">{category.title}</span><span className="mt-1 block text-sm leading-6 text-[#607180]">{category.description}</span></span>
+      <span className="shrink-0 text-right text-xs text-[#607180]"><strong className="block text-sm text-[#17374c]">{category.completed} / {category.total}</strong><span>{percent}% complete</span></span>
+      <ArrowRight size={18} className="shrink-0 text-[#c95f4e] transition-transform group-hover:translate-x-1" aria-hidden="true" />
     </button>
   );
 }
@@ -232,19 +119,19 @@ function SubcategoryCard({
       type="button"
       onClick={onSelect}
       aria-pressed={isActive}
-      className="flex min-h-[176px] w-[220px] shrink-0 flex-col rounded-xl border bg-white p-5 text-left shadow-[0_1px_3px_rgba(7,25,35,0.06)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(7,25,35,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159a9d]/40"
+      className="flex min-h-[148px] w-[200px] shrink-0 flex-col rounded-xl border bg-white/75 p-5 text-left transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c95f4e]/50"
       style={{
-        borderColor: isActive ? category.colour : "#d8e0e6",
+        borderColor: isActive ? "#c95f4e" : "#e8ddd5",
         boxShadow: isActive
-          ? `0 10px 24px ${category.colour}18`
+          ? "inset 0 3px 0 #c95f4e"
           : undefined,
       }}
     >
       <span
         className="flex h-11 w-11 items-center justify-center rounded-lg"
         style={{
-          backgroundColor: category.iconTint,
-          color: category.colour,
+          backgroundColor: "#fae8e1",
+          color: "#c95f4e",
         }}
       >
         <Icon className="h-6 w-6" strokeWidth={2.25} aria-hidden="true" />
@@ -263,7 +150,7 @@ function SubcategoryCard({
             className="block h-full rounded-full"
             style={{
               width: `${stats.percent}%`,
-              backgroundColor: category.colour,
+              backgroundColor: "#c95f4e",
             }}
           />
         </span>
@@ -449,7 +336,7 @@ function QuestionBankCategoryView({
   }, []);
 
   return (
-    <main className="medicforest-dashboard-compact min-h-screen bg-[#eef1f3] text-[#071923] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
+    <main className="medicforest-dashboard-compact min-h-screen bg-[#faf6f1] text-[#071923] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
       <InterviewMobileNav activeLabel="Question Bank" />
       <div className="grid min-h-screen lg:h-full lg:min-h-0 lg:grid-cols-[200px_1fr]">
         <InterviewSidebar
@@ -457,13 +344,13 @@ function QuestionBankCategoryView({
           showPremiumCard={showPremiumCard}
         />
 
-        <section className="min-w-0 px-5 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-8">
+        <section className="min-w-0 px-5 py-7 [background:radial-gradient(ellipse_at_top_right,#f4dfd6_0%,transparent_48%),linear-gradient(145deg,#fbf6ef_5%,#f7f3ec_52%,#e7eee7_100%)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-8">
           <div className="mx-auto max-w-[1540px]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#08787b] transition-colors hover:text-[#042724]"
+                className="inline-flex w-fit items-center gap-2 text-sm font-bold text-[#a64b3d] transition-colors hover:text-[#17374c]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Back to all categories
@@ -516,7 +403,7 @@ function QuestionBankCategoryView({
                   <button
                     type="button"
                     onClick={resumePractice}
-                    className="inline-flex h-12 items-center justify-center gap-3 rounded-lg border border-[#b8c8cf] bg-white px-5 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#08787b] hover:text-[#08787b]"
+                    className="inline-flex h-12 items-center justify-center gap-3 rounded-lg border border-[#b8c8cf] bg-white px-5 text-sm font-black text-[#071923] shadow-sm transition-colors hover:border-[#a64b3d] hover:text-[#a64b3d]"
                   >
                     <Play className="h-5 w-5" aria-hidden="true" />
                     Resume Practice
@@ -582,7 +469,7 @@ function QuestionBankCategoryView({
               {firstSavedResponseQuestion && (
                 <div className="mt-4 grid gap-3 rounded-xl border border-[#b9dcda] bg-[#f1fbfa] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                   <div className="min-w-0">
-                    <p className="text-xs font-black uppercase tracking-[0.08em] text-[#08787b]">
+                    <p className="text-xs font-black uppercase tracking-[0.08em] text-[#a64b3d]">
                       Review
                     </p>
                     <p className="mt-1 text-sm font-bold text-[#071923]">
@@ -594,7 +481,7 @@ function QuestionBankCategoryView({
                   <button
                     type="button"
                     onClick={() => onOpenQuestion(firstSavedResponseQuestion)}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#159a9d] px-4 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#08787b]"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#b45142] px-4 text-sm font-black text-white shadow-sm transition-colors hover:bg-[#b45142]"
                   >
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Check Saved Answer
@@ -637,7 +524,7 @@ function QuestionBankCategoryView({
                             {question.difficulty === "core" ? "Core question" : "Applied question"}
                           </span>
                           {hasSavedResponse && (
-                            <span className="mt-2 inline-flex items-center gap-2 rounded-md bg-[#e2f5ef] px-2 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-[#08787b]">
+                            <span className="mt-2 inline-flex items-center gap-2 rounded-md bg-[#e2f5ef] px-2 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-[#a64b3d]">
                               Review / Check saved answer
                             </span>
                           )}
@@ -747,7 +634,7 @@ export function InterviewQuestionBankDashboard({
   );
   const categoriesWithStats = useMemo(
     () =>
-      categories.map((category) =>
+      (platform === "medicine" ? medicineCategories : categories).map((category) =>
         withQuestionStats(platform === "medicine" ? category : { ...category, subcategories: [...new Set(bank.filter(q => q.category === category.title).map(q => q.subcategory))] }, questionStatusById, bank)
       ).filter(category => category.total > 0),
     [questionStatusById, bank, platform]
@@ -1177,10 +1064,10 @@ export function InterviewQuestionBankDashboard({
 
   if (progressOwnerKey === null || progressOwnerKey === "unavailable") {
     return withSyncNotice(
-      <main className="min-h-screen bg-[#eef1f3] text-[#071923]">
+      <main className="min-h-screen bg-[#faf6f1] text-[#071923]">
         <InterviewMobileNav activeLabel="Question Bank" />
         <div className="mx-auto max-w-xl px-6 py-16" role="status">
-          <h1 className="text-2xl font-bold">Question Bank</h1>
+          <h1 className="text-2xl font-bold">Question Bank{platform === "medicine" && " (WIP)"}</h1>
           <p className="mt-4 text-sm text-[#4a6370]">{progressOwnerKey === null ? "Loading your question history..." : "We could not confirm your account. Reload the page to try again."}</p>
         </div>
       </main>
@@ -1188,14 +1075,14 @@ export function InterviewQuestionBankDashboard({
   }
 
   if (selectedCategory && selectedSubcategory && activeQuestion && progressOwnerKey === "guest") {
-    return <main className="medicforest-dashboard-compact min-h-screen bg-[#eef1f3] pb-12 text-[#071923]">
+    return <main className="medicforest-dashboard-compact min-h-screen bg-[#faf6f1] pb-12 text-[#071923]">
       <InterviewMobileNav activeLabel="Question Bank" />
       <section className="mx-auto mt-8 w-[calc(100%-2rem)] max-w-xl rounded-xl bg-white p-5 sm:p-6">
         <h1 className="text-2xl font-semibold">{activeQuestion.text}</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">Create a free account to practise this question and save your answer. You can keep exploring the question bank.</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <button type="button" onClick={() => requestFeatureAccess("free", "Question bank practice")} className="rounded-lg bg-[#08787b] px-5 py-3 text-sm font-semibold text-white">Sign up for free / log in</button>
-          <button type="button" onClick={backToQuestionList} className="px-3 text-sm font-semibold text-[#08787b]">Back to questions</button>
+          <button type="button" onClick={() => requestFeatureAccess("free", "Question bank practice")} className="rounded-lg bg-[#b45142] px-5 py-3 text-sm font-semibold text-white">Sign up for free / log in</button>
+          <button type="button" onClick={backToQuestionList} className="px-3 text-sm font-semibold text-[#a64b3d]">Back to questions</button>
         </div>
       </section>
     </main>;
@@ -1240,7 +1127,7 @@ export function InterviewQuestionBankDashboard({
   }
 
   return withSyncNotice(
-    <main className="medicforest-dashboard-compact min-h-screen bg-[#eef1f3] text-[#071923] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
+    <main className="medicforest-dashboard-compact min-h-screen bg-[#faf6f1] text-[#071923] lg:fixed lg:inset-0 lg:h-auto lg:overflow-hidden">
       <InterviewMobileNav activeLabel="Question Bank" />
       <div className="grid min-h-screen lg:h-full lg:min-h-0 lg:grid-cols-[200px_1fr]">
         <InterviewSidebar
@@ -1248,15 +1135,15 @@ export function InterviewQuestionBankDashboard({
           showPremiumCard={showPremiumCard}
         />
 
-        <section className="min-w-0 px-5 py-7 sm:px-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-8">
+        <section className="min-w-0 px-5 py-7 [background:radial-gradient(ellipse_at_top_right,#f4dfd6_0%,transparent_48%),linear-gradient(145deg,#fbf6ef_5%,#f7f3ec_52%,#e7eee7_100%)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-8">
           <div className="mx-auto max-w-[1540px]">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h1 className="text-3xl font-black tracking-tight text-[#071923]">
-                  Question Bank
+                  Question Bank{platform === "medicine" && " (WIP)"}
                 </h1>
                 <p className="mt-2 text-sm font-medium text-[#4a6370]">
-                  Explore {totals.total}+ {platform === "dentistry" ? "dentistry" : "Med"} interview questions across{" "}
+                  Explore {totals.total} {platform === "dentistry" ? "dentistry" : "Med"} interview questions across{" "}
                   {categoriesWithStats.length} categories.
                 </p>
               </div>
@@ -1276,7 +1163,7 @@ export function InterviewQuestionBankDashboard({
               <button
                 type="button"
                 onClick={openRandomQuestion}
-                className="flex h-12 items-center justify-center gap-3 rounded-lg bg-[#edf7f6] px-5 text-sm font-black text-[#08787b] ring-1 ring-[#b9dcda]/60 transition-colors hover:bg-[#e2f2f0]"
+                className="flex h-12 items-center justify-center gap-3 rounded-lg bg-[#fbf0ea] px-5 text-sm font-black text-[#a64b3d] ring-1 ring-[#b9dcda]/60 transition-colors hover:bg-[#e2f2f0]"
               >
                 <Shuffle className="h-5 w-5" aria-hidden="true" />
                 Random Question
@@ -1299,7 +1186,7 @@ export function InterviewQuestionBankDashboard({
                   </p>
                   <div className="mt-[18px] h-2 overflow-hidden rounded-full bg-[#dfe8ea]">
                     <div
-                      className="h-full rounded-full bg-[#159a9d]"
+                      className="h-full rounded-full bg-[#b45142]"
                       style={{ width: `${overallPercent}%` }}
                     />
                   </div>
@@ -1321,7 +1208,7 @@ export function InterviewQuestionBankDashboard({
             </section>
 
             <div className="mt-5 flex items-center justify-between gap-4">
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#08787b]">
+              <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#a64b3d]">
                 {normalisedQuery
                   ? `${filteredCategories.length} matching categories`
                   : "All categories"}
@@ -1330,14 +1217,14 @@ export function InterviewQuestionBankDashboard({
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="text-xs font-bold text-[#4a6370] hover:text-[#08787b]"
+                  className="text-xs font-bold text-[#4a6370] hover:text-[#a64b3d]"
                 >
                   Clear search
                 </button>
               )}
             </div>
 
-            <section className="mt-3 grid gap-[18px] md:grid-cols-2 xl:grid-cols-4">
+            <section className="mt-3 border-t border-[#e5dcd5]">
               {filteredCategories.map((category) => (
                 <CategoryCard
                   key={category.title}

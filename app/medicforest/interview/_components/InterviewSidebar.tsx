@@ -20,6 +20,7 @@ import {
   Users,
   Brain,
 } from "lucide-react";
+import { InterviewSidebar as UcatLandingSidebar } from "./UcatLandingSidebar";
 import { useInterviewPlatform } from "../_lib/platform-context";
 import { InterviewAreaSwitcher } from "../InterviewAreaSwitcher";
 import { medicForestPublicHref } from "@/utils/medicforest/public-navigation";
@@ -48,6 +49,7 @@ const interviewSections = [
   {
     label: "Practice",
     items: [
+      { label: "Course", icon: BookOpen, href: "/medicforest/interview/plan" },
       {
         label: "AI Interviews",
         icon: Mic,
@@ -89,7 +91,6 @@ const interviewSections = [
     label: "Your practice",
     items: [
       { label: "Progress", icon: BarChart3, href: "/medicforest/interview/progress" },
-      { label: "Plan", icon: ClipboardList, href: "/medicforest/interview/plan" },
       { label: "Reports", icon: BookOpen, href: "/medicforest/interview/reports" },
     ],
   },
@@ -128,6 +129,7 @@ export function getLandingActiveLabel(pathname: string) {
   if (path === "/about") return "About";
   if (path === "/pricing") return "Pricing";
   if (path.startsWith("/personal-statement")) return "Personal Statement";
+  if (path === "/dentistry" || path.startsWith("/dentistry/")) return "Dent Interviews";
   if (path === "/" || path.startsWith("/interviews")) return "Med Interviews";
   if (path.startsWith("/tutoring")) return "1-1 Tutoring";
   if (path.startsWith("/resources")) return "Resources";
@@ -156,10 +158,10 @@ function SidebarLink({
       data-interview-sidebar-link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-semibold transition-colors ${
+      className={`flex h-11 w-full items-center gap-3 rounded-lg px-3 text-[13px] font-semibold transition-colors ${
         active
-          ? "bg-[#123f3b] text-[#89e4df] shadow-sm"
-          : "text-slate-300 hover:bg-[#0b3431] hover:text-white"
+          ? "bg-[#f6ded7] text-[#b94f40] shadow-[inset_3px_0_0_#c95f4e]"
+          : label === "Course" ? "text-[#9a6b16] hover:bg-[#f6eee0]" : "text-[#24445a] hover:bg-[#f6eee9]"
       }`}
     >
       <Icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
@@ -173,26 +175,26 @@ function SidebarLink({
 
 function LegalLinks({ className = "mt-5" }: { className?: string }) {
   return (
-    <div data-interview-sidebar-legal className={`${className} rounded-xl bg-white/[0.04] p-3`}>
-      <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+    <div data-interview-sidebar-legal className={`${className} rounded-xl bg-[#efe9e1] p-3`}>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-[#738189]">
         Legal
       </p>
       <div className="mt-2.5 space-y-1.5 text-[11px] font-bold">
         <Link
           href="/terms-and-conditions"
-          className="block text-slate-300 hover:text-white"
+          className="block text-[#355164] hover:text-[#bc5747]"
         >
           Terms and Conditions
         </Link>
         <Link
           href="/privacy-policy"
-          className="block text-slate-300 hover:text-white"
+          className="block text-[#355164] hover:text-[#bc5747]"
         >
           Privacy Policy
         </Link>
         <Link
           href="/medicforest-disclaimer"
-          className="block text-slate-300 hover:text-white"
+          className="block text-[#355164] hover:text-[#bc5747]"
         >
           AI/Data Disclaimer
         </Link>
@@ -214,17 +216,20 @@ export function InterviewSidebar({
   const primaryItems =
     mode === "landing" ? landingPrimaryItems : interviewPrimaryItems;
   const dental = useInterviewPlatform() === "dentistry";
-  const sections = mode === "landing" ? landingSections : dental ? interviewSections.map(section => ({ ...section, items: section.items.filter(item => !["Groups", "Leaderboard", "1-1 Tutoring"].includes(item.label)) })).filter(section => section.items.length) : interviewSections;
+  const sections = mode === "landing" ? landingSections : dental ? interviewSections.map(section => ({ ...section, items: section.items.filter(item => !["Groups", "Leaderboard", "1-1 Tutoring"].includes(item.label)).map(item => item.label === "Course" ? { ...item, label: "Plan" } : item) })).filter(section => section.items.length) : interviewSections;
   const resolvedActiveLabel =
-    mode === "landing" ? getLandingActiveLabel(pathname) : activeLabel;
+    mode === "landing" ? activeLabel || getLandingActiveLabel(pathname) : activeLabel;
+
+  if (mode === "landing" && /^\/(?:medicforest\/)?ucat(?:\/|$)/.test(pathname)) return <UcatLandingSidebar activeLabel={activeLabel} showPremiumCard={showPremiumCard} mode={mode} />;
 
   return (
-    <aside className="hidden border-r border-[#093f3a] bg-[#042724] px-3 py-5 text-slate-100 lg:block lg:min-h-[100dvh] lg:self-stretch">
+    <aside className="hidden border-r border-[#eadfd8] bg-white px-3 py-5 text-[#17374c] lg:block lg:min-h-[100dvh] lg:self-stretch">
       <InterviewAreaSwitcher
         area={mode === "landing" ? "admissions" : "interviews"}
+        light
       />
 
-      <nav className="mt-8 space-y-1.5">
+      <nav className="mt-7 space-y-1">
         {primaryItems.map((item) => (
           <SidebarLink
             key={item.label}
@@ -239,7 +244,7 @@ export function InterviewSidebar({
       <div data-interview-sidebar-sections className="mt-7 space-y-7">
         {sections.map((section) => (
           <div key={section.label}>
-            <p data-interview-sidebar-heading className="px-3 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <p data-interview-sidebar-heading className="px-3 text-xs font-bold uppercase tracking-wide text-[#738189]">
               {section.label}
             </p>
             <div className="mt-2.5 space-y-1.5">
@@ -247,7 +252,7 @@ export function InterviewSidebar({
                 <SidebarLink
                   key={item.label}
                   icon={item.icon}
-                  label={item.label}
+                  label={!dental && item.label === "Question Bank" ? "Question Bank (WIP)" : item.label}
                   href={mode === "landing" ? medicForestPublicHref(pathname, item.href) : item.href}
                   active={resolvedActiveLabel === item.label}
                 />
@@ -258,23 +263,23 @@ export function InterviewSidebar({
       </div>
 
       {showPremiumCard && (
-        <div data-interview-sidebar-upgrade className="mt-7 rounded-xl bg-white/[0.04] p-3.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#123f3b] text-[#8be5df]">
+        <div data-interview-sidebar-upgrade className="mt-7 rounded-xl bg-[#efe9e1] p-3.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#17374c] text-[#f7d7cc]">
             <BadgeCheck className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 className="mt-3 text-xs font-bold text-white">
+          <h2 className="mt-3 text-xs font-bold text-[#17374c]">
             {mode === "landing"
               ? "Ready to see what costs you marks?"
               : "Upgrade to Premium"}
           </h2>
-          <p className="mt-2 text-xs font-medium leading-5 text-slate-300">
+          <p className="mt-2 text-xs font-medium leading-5 text-[#526879]">
             {mode === "landing"
               ? "Try our AI feedback to find your weak spots."
               : dental ? "Unlock dentistry AI stations, saved feedback and focused practice." : "Unlock more Med interview stations, deeper analytics and guided practice."}
           </p>
           <Link
-            href={mode === "landing" ? medicForestPublicHref(pathname, "/interviews") : "/medicforest/pricing"}
-            className="mt-4 flex h-9 w-full items-center justify-center rounded-lg bg-[#1aa0a5] text-xs font-bold text-white transition-colors hover:bg-[#14888c]"
+            href={mode === "landing" ? medicForestPublicHref(pathname, resolvedActiveLabel === "Dent Interviews" ? "/dentistry/interviews/question-bank" : "/interviews") : "/medicforest/pricing"}
+            className="mt-4 flex h-9 w-full items-center justify-center rounded-lg bg-[#c95f4e] text-xs font-bold text-[#17374c] transition-colors hover:bg-[#a7493d]"
           >
             {mode === "landing" ? "Start free" : "Upgrade to Premium"}
           </Link>

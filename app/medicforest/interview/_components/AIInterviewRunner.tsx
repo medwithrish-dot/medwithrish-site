@@ -865,7 +865,7 @@ export function AIInterviewRunner({ initialUniversitySlug, initialStationSlug, i
     </div>}
     {!configured && !preview && !reviewing && <p role="status" className={styles.previewBanner}>AI feedback is paused. Timed practice and saved answers are available.</p>}
     {!reviewing && (!attempt || followUpsEnabled(attempt.stationSlug)) && <div className={`${styles.probingSettings} mb-4 rounded-xl border border-[#d9e6e1] bg-white p-4 text-sm text-[#415b61]`}>
-      <label className="flex items-center gap-3 font-semibold"><input type="checkbox" checked={probingEnabled} disabled={followUpBusy} onChange={(event) => setProbingPreference(event.target.checked)} />Automatic follow-up questions</label>
+      <label className="flex items-center gap-3 font-semibold"><input type="checkbox" style={{ accentColor: "#b45142" }} checked={probingEnabled} disabled={followUpBusy} onChange={(event) => setProbingPreference(event.target.checked)} />Automatic follow-up questions</label>
       <p className="mt-2">{attempt ? "Ethics only · One probe per main answer · Up to three." : "For ethics stations only, the interviewer can ask one brief follow-up based on each main answer. Up to three per station. Your choice is remembered on this device."}</p>
     </div>}
     {loading ? <div className={styles.statusCard}><Loader2 size={19} className="animate-spin" /> Getting your {platform === "dentistry" ? "dentistry" : "Med"} interview space ready…</div> : !attempt ? <AIInterviewSetup

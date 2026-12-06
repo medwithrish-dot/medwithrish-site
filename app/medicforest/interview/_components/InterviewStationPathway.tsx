@@ -83,7 +83,7 @@ export function InterviewStationPathway({ stations, userId, initialCompleted, av
 
   return <div className={styles.pathway}>
     <section className={styles.intro} aria-labelledby="pathway-title">
-      <div className={styles.introHeading}><span className={styles.introIcon}><Target size={23} /></span><span className={styles.eyebrow}>Your Med interview pathway</span></div>
+      <div className={styles.introHeading}><span className={styles.introIcon}><Target size={23} /></span><span className={styles.eyebrow}>Your Med interview course</span></div>
       <h2 id="pathway-title">Seven stations. One steady route.</h2>
       <p>Learn the approach, practise your answers, then check you feel ready. Work through each station at your own pace before bringing everything together in mock interviews.</p>
       <div className={styles.overview}><strong>{progress.completedCount} of 7 stations complete</strong><span>Guides → Questions → Readiness → Next station</span></div>
@@ -120,9 +120,10 @@ export function InterviewStationPathway({ stations, userId, initialCompleted, av
               <h3><CheckCircle2 size={16} /> 3. Your readiness check</h3>
               <p>{station.readiness}</p>
               {state.complete ? <div className={styles.completedRow}><span><Check size={16} /> You marked this station ready.</span><button type="button" disabled={!!busy || !ready} onClick={() => void toggle(readyId, false)}>Revisit this station</button></div> : <>
-                <button type="button" className={styles.continueButton} disabled={!ready || !!busy || !state.unlocked || !allTasksDone} onClick={() => void toggle(readyId, true, true)}>{busy === readyId ? <Loader2 size={16} className={styles.spinner} /> : <Check size={16} />}I feel ready{index === stations.length - 1 ? " - move to mocks" : " - next station"}<ArrowRight size={16} /></button>
+                <button type="button" className={styles.continueButton} disabled={!ready || !!busy || !state.unlocked || !allTasksDone} onClick={() => void toggle(readyId, true)}>{busy === readyId ? <Loader2 size={16} className={styles.spinner} /> : <Check size={16} />}I feel confident in this station<ArrowRight size={16} /></button>
                 {!allTasksDone && <span className={styles.readinessHint}>Complete the guides and questions above first.</span>}
               </>}
+              {state.complete && <Link className={styles.continueButton} href={`/medicforest/interview/ai-interviews?station=${encodeURIComponent(station.mockStation)}`}>Practise this station in an AI interview <ArrowRight size={16} /></Link>}
               <p className={styles.selfReview}>This is your own readiness check. Revisit and repeat any task whenever you need to.</p>
             </div>
           </div></div></div>

@@ -60,7 +60,7 @@ const categories: ResourceCategory[] = [
       {
         title: "Med Interview Prep Hub",
         href: "/interviews",
-        badge: "550+ Questions",
+        badge: "Free Questions",
         description: "Full question bank, detailed markschemes, station timers and university-specific station guides.",
       },
       {

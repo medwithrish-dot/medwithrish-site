@@ -83,17 +83,17 @@ test("dashboard pairs its expandable plan with a saved daily-question calendar",
 
 test("Med interview question progress is deduplicated, category-aware and ignores stale IDs", () => {
   const progress = deriveInterviewQuestionProgress([
-    { question_id: "iq-01-001-motivation-for-medicine", status: "completed" },
-    { question_id: "iq-01-001-motivation-for-medicine", status: "completed" },
-    { question_id: "iq-09-001-ethical-and-professional-scenarios", status: "review" },
+    { question_id: "mf-med-b06-001", status: "completed" },
+    { question_id: "mf-med-b06-001", status: "completed" },
+    { question_id: "mf-med-b06-010", status: "review" },
     { question_id: "removed-question", status: "completed" },
   ]);
-  assert.equal(progress.categories.length, 8);
+  assert.equal(progress.categories.length, 7);
   assert.equal(progress.completed, 1);
   assert.equal(progress.review, 1);
-  assert.ok(progress.total > 500);
-  assert.equal(progress.categories.find((item) => item.category === "Personal & Motivation").completed, 1);
-  assert.equal(progress.categories.find((item) => item.category === "Ethics & Professionalism").review, 1);
+  assert.equal(progress.total, 200);
+  assert.equal(progress.categories.find((item) => item.category === "Motivations for medicine").completed, 1);
+  assert.equal(progress.categories.find((item) => item.category === "Ethics station").review, 1);
 });
 
 test("no history produces honest empty evidence and a usable free plan", () => {

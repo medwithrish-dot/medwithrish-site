@@ -6,7 +6,7 @@ import { getProductSiteUrl } from "@/utils/site-url";
 
 export const metadata: Metadata = productPageMetadata({
   title: "Free Medicine Interview Questions & AI Practice | MedicForest",
-  description: "Prepare for medical school interviews with 550+ free questions and markschemes, MMI and ethics guides, AI interview practice and personalised preparation tools.",
+  description: "Prepare for medical school interviews with free questions and markschemes, MMI and ethics guides, AI interview practice and personalised preparation tools.",
   path: "/",
 });
 

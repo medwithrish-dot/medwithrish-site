@@ -10,7 +10,9 @@ export const INTERVIEW_QUESTION_CATEGORIES = [
 ] as const;
 
 export type InterviewQuestionCategoryTitle =
-  (typeof INTERVIEW_QUESTION_CATEGORIES)[number];
+  (typeof INTERVIEW_QUESTION_CATEGORIES)[number]
+  | "Motivations for medicine" | "Medicine Skills station" | "Work experience station"
+  | "Ethics station" | "Hot topics station" | "Data interpretation station" | "Roleplay station";
 
 export const INTERVIEW_QUESTION_SUBCATEGORIES = [
   "Motivation for Medicine",
@@ -68,7 +70,16 @@ export type InterviewQuestionSubcategory =
   | "Motivation for Dentistry" | "Role of a Dentist" | "Dental Work Experience"
   | "Dental Communication" | "Dental Ethics and Consent" | "Dental Teamwork"
   | "NHS Dentistry and Access" | "Oral Health and Prevention" | "Dental School and Course"
-  | "Dexterity and Reflection" | "Dental Evidence and Innovation";
+  | "Dexterity and Reflection" | "Dental Evidence and Innovation"
+  | "Exploring the profession" | "Personal motivation" | "Informed choice"
+  | "Communication skills" | "Teamwork skills" | "Learning and resilience"
+  | "Observation" | "Reflection from experience" | "Confidential reflection"
+  | "Choice and consent" | "Privacy and disclosure" | "Safety and fairness"
+  | "Digital care and innovation" | "Fair access to treatments" | "Health and society"
+  | "Understanding numbers" | "Research and evidence" | "Interpreting patterns"
+  | "Reading figures" | "Patterns and comparisons" | "Studies and evidence" | "Evaluating research"
+  | "Interpreting articles" | "Reasoning with evidence" | "Visual data exercises"
+  | "Starting a conversation" | "Responding to emotion" | "Agreeing next steps";
 
 export type InterviewQuestionStatus = "completed" | "review" | "not-attempted";
 export type InterviewQuestionDifficulty = "core" | "applied" | "advanced";
