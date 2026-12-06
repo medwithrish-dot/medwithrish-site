@@ -83,7 +83,7 @@ export function InterviewMobileNav({
                     : label === "Course" ? "text-[#9a6b16] hover:bg-[#f6eee0]" : "text-[#24445a] hover:bg-[#f6eee9]"
                 }`}
               >
-                {mode === "interview" && !dental && label === "Question Bank" ? "Question Bank (WIP)" : label}
+                {mode === "interview" && !dental && (label === "Course" || label === "Question Bank") ? `${label} (WIP)` : label}
               </Link>
             ))}
           </div>

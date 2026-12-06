@@ -161,7 +161,7 @@ function SidebarLink({
       className={`flex h-11 w-full items-center gap-3 rounded-lg px-3 text-[13px] font-semibold transition-colors ${
         active
           ? "bg-[#f6ded7] text-[#b94f40] shadow-[inset_3px_0_0_#c95f4e]"
-          : label === "Course" ? "text-[#9a6b16] hover:bg-[#f6eee0]" : "text-[#24445a] hover:bg-[#f6eee9]"
+          : label === "Course" || label === "Course (WIP)" ? "text-[#9a6b16] hover:bg-[#f6eee0]" : "text-[#24445a] hover:bg-[#f6eee9]"
       }`}
     >
       <Icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
@@ -252,7 +252,7 @@ export function InterviewSidebar({
                 <SidebarLink
                   key={item.label}
                   icon={item.icon}
-                  label={!dental && item.label === "Question Bank" ? "Question Bank (WIP)" : item.label}
+                  label={!dental && ["Course", "Question Bank"].includes(item.label) ? `${item.label} (WIP)` : item.label}
                   href={mode === "landing" ? medicForestPublicHref(pathname, item.href) : item.href}
                   active={resolvedActiveLabel === item.label}
                 />
